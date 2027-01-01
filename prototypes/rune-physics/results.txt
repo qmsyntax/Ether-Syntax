@@ -1,0 +1,72 @@
+
+ok   word  friction     Motion, Stillness: it stops, and the motion turns to heat
+ok   word  lurch        Stillness, Motion: it waits, then goes all at once (not the same as Friction)
+FAIL word  tension      Bind, Hold: it builds until it is let go   [fails for fire, water, ice, lightning]
+ok   word  tether       Bind, Attract: joined, then drawn in
+ok   word  compression  Contract: small and dense
+ok   word  backdraft    Fire, Attract, Repel: it rushes in, then blows out
+ok   claim explosion    Fire, Contract, Hold, Loose: pressure builds, then explodes
+FAIL claim loose-first  Fire, Loose, Contract, Hold: nothing explodes   [fails for fire]
+ok   world freeze       Still water enough and it freezes solid
+ok   world melt         Ice with fire in it is no longer solid
+ok   world steam        Enough fire in water turns it to vapour
+ok   world opposites    Ice into fire releases more than fire into fire
+ok   world spear        Dense and fast: ice pierces, fire does not
+ok   world shrapnel     A solid that bursts throws shards; water does not
+ok   world grenade      Fire, Contract, Hold, Motion: thrown, and goes off on contact
+ok   world mine         The same without Motion waits where you left it
+FAIL world conduct      Lightning in water reaches more bodies than lightning alone   [fails for lightning]
+PREDICTIONS 14 of 17
+LEDGER worst error 2.2e-15 over 279620 skills, 0 not finite; fire: Entropy Bind Bind Entropy
+LEN 0: 4 skills, 4 different results, 4 new at this length
+LEN 1: 64 skills, 35 different results, 31 new at this length
+LEN 2: 1024 skills, 167 different results, 133 new at this length
+LEN 3: 16384 skills, 590 different results, 423 new at this length
+LEN 4: 262144 skills, 1721 different results, 1130 new at this length
+LEN 6 (60000 sampled): 2847 different, 1325 new
+LEN 9 (60000 sampled): 4054 different, 1700 new
+LEN 12 (60000 sampled): 4452 different, 1411 new
+LEN 15 (60000 sampled): 4313 different, 1031 new
+AT LENGTH 3: effective number 149, commonest 6.1%, most power per rune 1.46, highest peak 16 (lightning: Hold Contract Contract)
+AT LENGTH 6: effective number 440, commonest 3.4%, most power per rune 1.29, highest peak 26 (ice: Entropy Contract Hold Hold Contract Contract)
+AT LENGTH 9: effective number 649, commonest 2.9%, most power per rune 1.10, highest peak 33 (ice: Motion Contract Bind Motion Hold Stillness Bind Contract Contract)
+AT LENGTH 15: effective number 676, commonest 3.5%, most power per rune 0.82, highest peak 39 (ice: Repel Contract Hold Attract Sever Entropy Motion Bind Hold Contract Bind Contract Ice Attract Attract)
+STACKING fire 15x Contract: peak 38, power per rune 0.625
+STACKING water 15x Contract: peak 58, power per rune 0.5625
+STACKING ice 15x Contract: peak 61, power per rune 0.4375
+STACKING lightning 15x Contract: peak 44, power per rune 0.625
+BOIL water with fire x1..5: liquid gas gas gas gas
+ORDER, verbs only: 41.4%
+ORDER of three different runes changes the result in 37.3% of sets; on average 1.48 results from 6 orders
+ORDER, five verbs: changes the result in 83.5%, 3.3 results from 30 shuffles
+CONDUCT lightning with water x0..3: leaps 2 2 2 3
+SWAP one rune of three: the result changes 82.2%
+MUSH three-rune skills: 590 results, effective number 150, commonest takes 6.2%
+   6.2% stands liquid one soak
+   5.4% stands plasma one leap
+   4.9% stands liquid one leap soak
+   2.7% stands liquid few soak
+   2.3% stands gas one
+   2.2% stands liquid one pull soak
+TAGS one 88.0%, stands 78.9%, liquid 49.7%, soak 49.7%, leap 38.2%, dazzle 19.1%, plasma 18.7%, burn 17.5%, gas 17.4%, pull 15.5%, push 15.5%, thrown 14.9%, cling 14.5%, solid 14.2%, chill 13.0%, few 11.5%, wall 11.1%, shove 8.9%, veil 5.8%, burst 5.3%, mine 4.0%, freeze 2.1%, lunge 1.0%, sear 0.9%, hurl 0.8%, jet 0.6%, rubble 0.6%, pierce 0.6%, bomb 0.6%, many 0.5%, shards 0.4%, springs 0.0%
+IDLE (adding it to a two-rune skill changes nothing): Motion 4.6%, Stillness 38.6%, Contract 27.2%, Expand 54.2%, Hold 76.6%, Loose 53.7%, Attract 7.7%, Repel 10.6%, Bind 7.2%, Sever 29.7%, Order 51.5%, Entropy 23.9%, Fire 57.4%, Water 57.2%, Ice 48.9%, Lightning 27.1%
+CHARACTERS (tipping points +-12%): a three-rune skill turns out differently for 4.3-16.2%
+PREDICTIONS on 12 other characters: 13 13 14 14 14 14 14 13 13 13 13 13
+WAVER 3%: steady (95%+ the same) 87.1%, shaky 8.0%, wild (under 70%) 4.9%
+WAVER 5%: steady (95%+ the same) 80.1%, shaky 11.5%, wild (under 70%) 8.3%
+WAVER 10%: steady (95%+ the same) 61.7%, shaky 22.2%, wild (under 70%) 16.2%
+POWER per rune: median 0.37, top:
+   1.65 peak 5.3  fire: Hold Hold Hold Entropy -> A body of vapour, sitting sealed where you left it, bursting when touched. It sears.
+   1.47 peak 4.7  lightning: Hold Hold Hold Entropy -> A body of crackling air, sitting sealed where you left it, bursting when touched. It sears and leaps to 2 more.
+   1.46 peak 3.7  lightning: Hold Hold Entropy -> A body of crackling air, sitting sealed where you left it, bursting when touched. It burns and leaps to 2 more.
+   1.40 peak 3.8  lightning: Hold Hold Attract Entropy -> A spreading body of crackling air, sitting sealed where you left it, bursting when touched. It burns, drags things in and leaps to 2 more.
+   1.40 peak 3.8  lightning: Hold Hold Entropy Attract -> A spreading body of crackling air, sitting sealed where you left it, bursting when touched. It burns, drags things in and leaps to 2 more.
+PEAK 27.6 water: Hold Contract Contract Contract -> A tight, dense body of liquid, sitting sealed where you left it, bursting when touched. It sears and soaks.
+EG fire: Contract Hold Loose -> A burning blast. Then: a spreading body of vapour, staying where you put it.
+EG fire: Loose Contract Hold -> A body of vapour, sitting sealed where you left it, bursting when touched. It burns and dazzles.
+EG ice: Hold Contract Contract Loose -> A sharp freezing pop, throwing shards. Then: a few shards, staying where you put it. It chills and litters the ground.
+EG water: Attract Repel Motion -> A great blast. Then: a wide, thin body of vapour, flying. It hides what is in it.
+EG lightning: Water Bind -> A spreading body of liquid, staying where you put it. It clings to what it touches, soaks and leaps to 3 more.
+EG water: Hold Contract Sever -> A body of liquid, driven out in a jet. It shoves and soaks.
+END
+

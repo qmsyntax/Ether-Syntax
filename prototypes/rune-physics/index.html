@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Rune physics lab</title>
+<meta name="claude:search" content="A playable physics sandbox for building magic skills out of runes. You pick a core of fire, water, ice or lightning, line up runes that push on it, cast it at practice dummies and read step by step why it did what it did. Dark slate look with chalk drawing. Also: spell crafting simulator, magic system prototype.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Grenze:wght@500;700&display=swap">
+<style>
+:root{--bg:#1d2023;--floor:#2a2e31;--ink:#f1ece2;--dim:#b3aea4;--line:#4a4f52;--hot:#ff6b3d;--up:#33383b;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip;color-scheme:dark}
+h1,h2{font-family:Grenze,Georgia,serif;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,46px)}h2{font-size:25px;margin-bottom:10px}
+p{margin:0;max-width:66ch}
+.wrap{max-width:1240px;margin:auto;padding:0 max(16px,3vw)}
+header{padding:22px 0 14px;display:grid;gap:4px}header p{color:var(--dim)}
+#stage{background:var(--floor)}canvas{display:block;width:100%;height:clamp(230px,36vw,400px)}
+#say{font:500 clamp(20px,2.6vw,27px)/1.25 Grenze,Georgia,serif;padding:16px 0 10px;min-height:3.6em;max-width:none}
+button,select,input{font:inherit;color:inherit;background:var(--up);border:1px solid var(--line);border-radius:6px;min-height:44px;padding:6px 14px;font-size:16px}
+button{cursor:pointer}button:hover{border-color:var(--ink)}button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#cast{background:var(--hot);border-color:var(--hot);color:#1d0d06;font-weight:700;padding-inline:26px}
+#word{min-height:78px;padding:10px 0;gap:6px}
+.r{display:grid;justify-items:center;align-content:center;gap:0;min-width:74px;min-height:62px;padding:4px 8px;line-height:1.15}
+.r b{font:24px/1.1 "Segoe UI Symbol","Cambria Math",sans-serif}.r i{width:20px;height:20px;border-radius:50%;margin:3px}
+.r[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:-3px}
+#pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(210px,46%),1fr));gap:8px}
+.pair{display:grid;grid-template-columns:1fr 1fr}.pair .r:first-child{border-radius:6px 0 0 6px}.pair .r:last-child{border-radius:0 6px 6px 0;border-left:0}
+.two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:36px;padding:28px 0}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+ol{margin:0;padding:0;list-style:none}#trace li{display:grid;grid-template-columns:96px 1fr;gap:4px 14px;padding:9px 0;border-top:1px solid var(--line)}
+#trace b{font-weight:700}#trace span{color:var(--dim)}
+.bar{grid-column:2;display:flex;height:9px;gap:1px;max-width:100%}.bar u{display:block;height:100%}
+#odds li{padding:7px 0}#odds div{height:10px;background:var(--ink);margin-bottom:4px}
+#key{display:flex;flex-wrap:wrap;gap:4px 16px;color:var(--dim);font-size:15px;padding-bottom:8px}#key i{display:inline-block;width:12px;height:12px;margin-right:5px}
+.try{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}.try button{text-align:left;padding:10px 14px;line-height:1.3}.try small{display:block;color:var(--dim);font-size:15px}
+.band{background:var(--floor)}details{padding:6px 0}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font:700 25px Grenze,Georgia,serif}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px 30px;padding:6px 0 18px}.nums b{display:block;font:700 40px/1 Grenze,Georgia,serif}.nums span{color:var(--dim)}
+label{color:var(--dim)}
+</style></head><body>
+<div class="wrap"><header><h1>Rune physics lab</h1><p>Runes only push on the ether. Six laws decide what comes of it. No combination is written down anywhere.</p></header></div>
+<div id="stage"><canvas id="cv" role="img" aria-label="The cast, drawn from above"></canvas></div>
+<div class="wrap">
+<p id="say" aria-live="polite"></p>
+<div class="row"><button id="cast">Cast it</button><button id="undo">Undo</button><button id="clear">Clear</button><button id="wild">Surprise me</button>
+<span class="row" id="sel"><button id="early">Move earlier</button><button id="late">Move later</button><button id="del">Remove</button></span></div>
+<div class="row" id="word" aria-label="The skill, in order"></div>
+<div id="pal"></div>
+<div class="two"><section><h2>Why it did that</h2><div id="key"></div><ol id="trace"></ol></section>
+<section><h2>If you cast it 40 times</h2><ol id="odds"></ol>
+<div class="row" style="padding:12px 0"><label for="sig">Each cast wavers</label><select id="sig"><option value="0">not at all</option><option value="0.03">a little</option><option value="0.05" selected>somewhat</option><option value="0.1">a lot</option></select></div>
+<div class="row"><label for="who">Cast by</label><select id="who"><option value="0">you</option><option value="3">another soul</option><option value="7">a third soul</option><option value="11">a fourth soul</option></select></div>
+<p style="color:var(--dim);padding:6px 0 22px">Every soul obeys the same laws, but the tipping points sit in slightly different places.</p>
+<h2>Your notebook</h2><div class="row"><input id="name" aria-label="Name for this skill" placeholder="Name what you found" maxlength="40" style="flex:1 1 160px"><button id="save">Write it down</button></div><div class="try" id="notes" style="padding-top:10px"></div></section></div>
+</div>
+<div class="band"><div class="wrap" style="padding-block:26px"><h2>Places to start</h2><div class="try" id="eg"></div></div></div>
+<div class="wrap" style="padding-block:22px 40px">
+<h2>What the test run found</h2><div class="nums">
+<div><b>7,188</b><span>different results seen, and still finding new ones at 15 runes</span></div>
+<div><b>14 of 17</b><span>predictions written before the physics came true</span></div>
+<div><b>83%</b><span>of five-rune skills change when the same runes are reordered</span></div>
+<div><b>80%</b><span>of three-rune skills are steady; about 8% are wild</span></div></div>
+<details><summary>The laws (spoilers, if you would rather work them out)</summary><ol style="display:grid;gap:8px;max-width:70ch;padding-bottom:14px;list-style:decimal;padding-left:22px">
+<li>Energy is never made or lost. What leaves the ether comes back to you as reflux or goes out into the world.</li><li>Stopped motion turns to heat. With no motion left to stop, stillness takes heat.</li><li>Pressure leaks unless something holds it, and bursts when it beats what holds it.</li><li>Strain builds behind a grip until it slips.</li><li>Mixed ether becomes an average, and the difference between the two breaks loose. Pull and push do the same.</li><li>Heat, density and order decide whether it is solid, liquid, vapour or live air.</li></ol></details></div>
+<script src="physics.js"></script>
+<script>{
+const $=i=>document.getElementById(i),G={Motion:'⇢',Stillness:'⊡',Expand:'◯',Contract:'◉',Hold:'⧗',Loose:'⇡',Bind:'⧓',Sever:'⫽',Attract:'⇇',Repel:'⇉',Order:'⊞',Entropy:'⁂'},COL={Fire:'#ff6b3d',Water:'#4f9fe0',Ice:'#c4ecf4',Lightning:'#f5e663'};
+const PAIRS=[['Motion','Stillness'],['Contract','Expand'],['Hold','Loose'],['Attract','Repel'],['Bind','Sever'],['Order','Entropy'],['Fire','Ice'],['Water','Lightning']];
+const KEY=[['K','motion','#f1ece2'],['H','heat','#ff6b3d'],['C','cold','#8fd4e6'],['P','pressure','#e8b23a'],['S','strain','#c77dba'],['g','pull or push','#7fb77e'],['W','gone to you as reflux','#6d7377']];
+const EG=[['fire','Contract Hold Loose','Pressure, then a blast'],['fire','Contract Loose Hold','The same runes, another order'],['fire','Motion Stillness','Nobody wrote friction'],['water','Stillness Stillness Stillness','Keep water still'],['ice','Contract Motion Motion','A spear'],['ice','Hold Contract Contract Loose','Shards'],['fire','Attract Repel','In, then out'],['fire','Contract Hold Motion','Thrown and sealed'],['ice','Stillness Stillness Motion','Wound tight'],['water','Hold Contract Sever','Cut the shell on one side'],['lightning','Water Water Bind','Wet and live'],['ice','Fire','Two opposites']];
+let core='fire',word=['Contract','Hold','Loose'],sel=-1,past=[],notes=[],roll=1;
+try{notes=JSON.parse(localStorage.getItem('rune-notes')||'[]')}catch(e){}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),cap=s=>s[0].toUpperCase()+s.slice(1);
+const chip=(r,a='')=>`<button class="r" ${a}>${COL[r]?`<i style="background:${COL[r]}"></i>`:`<b aria-hidden="true">${G[r]||'·'}</b>`}<span>${r}</span></button>`;
+const souls=()=>RP.tips(+$('who').value),rnd=()=>Math.random();
+const keep=()=>past.push([core,[...word]]);
+const textOf=(c,w)=>cap(c)+(w.length?': '+w.join(', '):', alone');
+
+$('pal').innerHTML=PAIRS.map(p=>`<div class="pair">${p.map(r=>chip(r,`data-add="${r}"`)).join('')}</div>`).join('');
+$('key').innerHTML=KEY.map(k=>`<span><i style="background:${k[2]}"></i>${k[1]}</span>`).join('');
+$('eg').innerHTML=EG.map((e,i)=>`<button data-eg="${i}">${textOf(e[0],e[1].split(' '))}<small>${e[2]}</small></button>`).join('');
+
+function draw(play=true){
+  $('word').innerHTML=`<label for="core">Start from</label><select id="core">${RP.CORES.map(c=>`<option ${c===core?'selected':''}>${c}</option>`).join('')}</select>`+(word.length?word.map((r,i)=>chip(r,`data-i="${i}" aria-pressed="${i===sel}"`)).join(''):'<span style="color:var(--dim)">then add runes from below, in order</span>');
+  $('sel').style.display=sel<0?'none':'';$('early').disabled=sel<1;$('late').disabled=sel>=word.length-1;$('undo').disabled=!past.length;
+  const o=RP.run(core,word,{tips:souls(),trace:true});
+  $('say').textContent=RP.describe(o);
+  $('trace').innerHTML=o.steps.map((p,i)=>{const v={K:p.K,H:Math.max(0,p.H),C:Math.max(0,-p.H),P:p.P,S:p.S,g:Math.abs(p.g),W:p.W};
+    return `<li><b>${i?word[i-1]:cap(core)}</b><span>${i?(p.why.join(' ')||quiet(o.steps[i-1],p)):'It starts as '+({solid:'a solid',liquid:'liquid',gas:'vapour',plasma:'live air'})[p.body]+'.'}</span><div class="bar">${KEY.map(k=>v[k[0]]>.02?`<u style="width:${Math.min(60,v[k[0]]*9)}%;background:${k[2]}" title="${k[1]} ${v[k[0]].toFixed(2)}"></u>`:'').join('')}</div></li>`}).join('');
+  const od=RP.odds(core,word,{tips:souls(),sigma:+$('sig').value,n:40});
+  $('odds').innerHTML=od.slice(0,4).map(e=>`<li><div style="width:${Math.max(2,e.share*100)}%"></div>${Math.round(e.share*40)} times: ${RP.describe(e.o)}</li>`).join('')+(od.length>4?`<li style="color:var(--dim)">and ${od.length-4} rarer results</li>`:'');
+  $('notes').innerHTML=notes.map((n,i)=>`<button data-note="${i}">${esc(n.name)}<small>${esc(textOf(n.core,n.word))}</small></button>`).join('');
+  if(play)cast();
+}
+function quiet(a,b){const d=[];if(b.K>a.K+.1)d.push('It starts to move.');if(b.r<a.r*.9)d.push('It draws in, warmer and under pressure.');if(b.r>a.r*1.2)d.push('It spreads.');if(b.shell>a.shell)d.push('It is sealed in.');if(b.coh>a.coh)d.push('It will cling.');if(b.g<a.g-.5)d.push('It pulls at everything round it.');if(b.g>a.g+.5)d.push('It pushes at everything round it.');if(b.pieces>a.pieces)d.push('It is cut into '+b.pieces+'.');if(b.ord>a.ord)d.push('It firms up.');return d.join(' ')||'Little changes.'}
+
+document.body.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.add){if(word.length>=15)return;keep();if(sel>=0){word.splice(sel+1,0,d.add);sel++}else word.push(d.add);draw()}
+  else if(d.i){sel=sel===+d.i?-1:+d.i;draw(false)}
+  else if(d.eg){keep();core=EG[d.eg][0];word=EG[d.eg][1].split(' ');sel=-1;draw();scrollTo({top:0,behavior:still?'auto':'smooth'})}
+  else if(d.note){keep();core=notes[d.note].core;word=[...notes[d.note].word];sel=-1;draw();scrollTo({top:0,behavior:still?'auto':'smooth'})}});
+$('word').addEventListener('change',e=>{if(e.target.id==='core'){keep();core=e.target.value;draw()}});
+$('cast').onclick=()=>cast();$('undo').onclick=()=>{[core,word]=past.pop();sel=-1;draw()};$('clear').onclick=()=>{keep();word=[];sel=-1;draw()};
+$('wild').onclick=()=>{keep();core=RP.CORES[rnd()*4|0];word=Array.from({length:3+(rnd()*4|0)},()=>RP.ALL[rnd()*16|0]);sel=-1;draw()};
+const mv=k=>{keep();[word[sel],word[sel+k]]=[word[sel+k],word[sel]];sel+=k;draw()};$('early').onclick=()=>mv(-1);$('late').onclick=()=>mv(1);$('del').onclick=()=>{keep();word.splice(sel,1);sel=-1;draw()};
+$('sig').onchange=$('who').onchange=()=>draw();
+$('save').onclick=()=>{const n=$('name').value.trim();if(!n){$('name').focus();return}notes.unshift({name:n,core,word:[...word]});$('name').value='';try{localStorage.setItem('rune-notes',JSON.stringify(notes))}catch(e){}draw(false)};
+
+// --- the picture: everything is drawn from the packet's numbers ---------------------------------------
+const cv=$('cv'),x=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let W=900,H=340,U=30,show=null,raf=0;
+const size=()=>{const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0);U=Math.max(17,Math.min(42,W/28))};
+const hex=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)),blend=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
+function hue(p,k){let c=hex(COL[cap(core)]),q=1;for(const r of show.w.slice(0,k))if(COL[r]){q+=.5;c=blend(c,hex(COL[r]),.5/q)}const T=p.H/p.q;c=T>0?blend(c,[255,150,60],Math.min(.55,T*.18)):blend(c,[214,240,250],Math.min(.6,-T*.2));return c}
+const rgba=(c,a)=>`rgba(${c.map(v=>v|0)},${a})`;
+function cast(){
+  cancelAnimationFrame(raf);size();
+  const o=RP.run(core,word,{tips:RP.waver(souls(),+$('sig').value,rnd),trace:true});
+  const D=[[.62,.3],[.745,.5],[.63,.76],[.8,.34],[.84,.66],[.93,.5]].map(d=>({x:d[0]*W,y:d[1]*H,ox:d[0]*W,oy:d[1]*H,vx:0,vy:0,fx:new Set(),hit:0}));
+  show={o,w:[...word],D,t0:performance.now(),B:[],L:[],fired:new Set(),hitAt:0,seen:0};
+  if(still){show.t0-=1e5;for(let i=0;i<90;i++)frame(performance.now(),true)}else raf=requestAnimationFrame(frame);
+}
+const ring=e=>U*Math.min(6,2.2+e*1.5),AX=()=>W*.16,BX=()=>W*.7;
+function strike(px,py,R,o,force){for(const d of show.D){const dx=d.x-px,dy=d.y-py,l=Math.hypot(dx,dy)||1;if(l>R+14||d.hit>force)continue;d.hit=force+1;
+  for(const k of ['burn','sear','chill','freeze','soak','cling','dazzle'])if(o.tags.has(k))d.fx.add(k);
+  if(force){d.vx+=dx/l*force*5;d.vy+=dy/l*force*3}
+  else if(o.moving){const s=o.tags.has('hurl')?9:o.tags.has('shove')?5:o.tags.has('pierce')?1:.6;d.vx+=s}
+  if(o.leaps){const near=show.D.filter(e=>e!==d).sort((a,b)=>Math.hypot(a.x-d.x,a.y-d.y)-Math.hypot(b.x-d.x,b.y-d.y)).slice(0,o.leaps);if(!show.L.length)for(const e of near){show.L.push([d,e,performance.now()]);e.fx.add('live')}}}}
+function boom(px,py,e,solid,now){show.B.push({x:px,y:py,e,solid,t:now})}
+function packet(p,k,px,py,a,now){
+  const c=hue(p,k),R=Math.max(5,p.r*U),n=Math.min(40,p.pieces),b=p.body,jit=Math.max(0,p.H/p.q);
+  for(let i=0;i<n;i++){const an=i*2.4,rr=n>1?R*Math.sqrt((i+.5)/n):0,sx=px+Math.cos(an)*rr,sy=py+Math.sin(an)*rr*.8,s=n>1?Math.max(3,R/Math.sqrt(n)*.8):R;
+    if(b==='solid'){x.fillStyle=rgba(c,a);x.beginPath();for(let j=0;j<6;j++){const t=an+j*1.047,m=s*(j%2?.72:1);x.lineTo(sx+Math.cos(t)*m,sy+Math.sin(t)*m*.85)}x.closePath();x.fill();x.fillStyle=rgba(blend(c,[20,24,30],.35),a);x.beginPath();x.moveTo(sx,sy);for(const j of [0,1,2,3]){const t=an+j*1.047,m=s*(j%2?.72:1);x.lineTo(sx+Math.cos(t)*m,sy+Math.sin(t)*m*.85)}x.closePath();x.fill()}
+    else if(b==='liquid'){x.fillStyle=rgba(c,a*.9);x.beginPath();for(let t=0;t<6.3;t+=.35){const m=s*(1+.07*Math.sin(t*3+now/240+i));x.lineTo(sx+Math.cos(t)*m,sy+Math.sin(t)*m*.82)}x.closePath();x.fill();x.fillStyle=rgba(blend(c,[255,255,255],.55),a*.8);x.beginPath();x.ellipse(sx-s*.3,sy-s*.3,s*.22,s*.12,-.5,0,7);x.fill()}
+    else for(let j=0;j<16;j++){const t=j*2.4+now/(b==='plasma'?90:900)*(j%2?1:-1)*.3,m=s*(.25+.75*((j*.618)%1)),z=s*(.3+.2*((j*.37)%1))*(1+.1*jit*Math.sin(now/90+j));x.fillStyle=rgba(blend(c,[255,240,200],(j%3)*.16),a*.27);x.beginPath();x.arc(sx+Math.cos(t)*m,sy+Math.sin(t)*m*.82,z,0,7);x.fill()}
+    if(b==='plasma'){x.strokeStyle=rgba([255,250,200],a);x.lineWidth=1.6;for(let j=0;j<3;j++){x.beginPath();let t=rnd()*6.3,m=0;x.moveTo(sx,sy);while(m<s){m+=s*.25;t+=(rnd()-.5)*1.1;x.lineTo(sx+Math.cos(t)*m,sy+Math.sin(t)*m*.82)}x.stroke()}}}
+  x.strokeStyle=rgba([241,236,226],a);
+  if(p.shell>0){x.lineWidth=1.5+p.shell*1.2;x.beginPath();x.ellipse(px,py,R*1.2,R*1.02,0,0,7);x.stroke();const s=Math.min(9,Math.round((p.P+Math.max(0,p.H)*.5)*3));x.lineWidth=2;for(let i=0;i<s;i++){const t=i*6.283/s+now/700;x.beginPath();x.moveTo(px+Math.cos(t)*R*.85,py+Math.sin(t)*R*.72);x.lineTo(px+Math.cos(t)*R*1.12,py+Math.sin(t)*R*.95);x.stroke()}}
+  if(p.grip>0){x.lineWidth=3;for(const s of [-1,1]){x.beginPath();x.moveTo(px+s*R*1.05,py+R*.9);x.lineTo(px+s*R*1.05,py+R*1.2);x.lineTo(px+s*R*.6,py+R*1.2);x.stroke()}}
+  if(p.S>.3){x.lineWidth=2;x.beginPath();for(let i=0;i<=10;i++)x.lineTo(px-R*1.3-i*4,py+(i%2?6:-6));x.stroke()}
+  if(Math.abs(p.g)>.3){x.lineWidth=2;const s=Math.sign(p.g),f=(now/900)%1;for(let i=0;i<8;i++){const t=i*.785,m=R*1.4+(s>0?f:1-f)*26;x.globalAlpha=a*(1-Math.abs(f-.5)*1.4);x.beginPath();x.moveTo(px+Math.cos(t)*m,py+Math.sin(t)*m*.82);x.lineTo(px+Math.cos(t)*(m+9),py+Math.sin(t)*(m+9)*.82);x.stroke()}x.globalAlpha=1}
+}
+function frame(now,quick){
+  const S=show,o=S.o,el=now-S.t0,STEP=520,n=o.steps.length-1,T0=300;x.clearRect(0,0,W,H);
+  // the chalk floor and the caster
+  x.strokeStyle='#3b4144';x.lineWidth=1.5;for(const f of [.5,1,1.5]){x.beginPath();x.ellipse(AX(),H*.52,U*2.4*f,U*1.9*f,0,0,7);x.stroke()}x.beginPath();x.moveTo(AX()+U*3.7,H*.52);x.lineTo(W,H*.52);x.stroke();
+  x.fillStyle='#d8d1c4';x.beginPath();x.ellipse(AX()-U*1.9,H*.52+8,10,15,0,0,7);x.fill();x.fillStyle='#8d8577';x.beginPath();x.ellipse(AX()-U*1.9+3,H*.52+10,7,13,0,0,7);x.fill();x.fillStyle='#efe6d6';x.beginPath();x.arc(AX()-U*1.9,H*.52-12,7,0,7);x.fill();
+  const home=o.moving?AX():BX(),py=H*.52,i=Math.min(n,Math.max(0,Math.floor((el-T0)/STEP)+1)),f=Math.min(1,Math.max(0,((el-T0)%STEP)/260)),done=T0+n*STEP+250;
+  const b=o.steps[i],a=o.steps[Math.max(0,i-1)],m=i===0||el>T0+n*STEP?1:f,p={...b};for(const k of ['r','H','P','K'])p[k]=a[k]+(b[k]-a[k])*m;
+  if(i>S.seen){for(let j=S.seen+1;j<=i;j++){const q=o.steps[j],k=q.bursts-o.steps[j-1].bursts;if(k>0){const e=o.p.bursts[q.bursts-1],hot=new Set(e.heat>=RP.TIPS.burn?['burn']:e.heat<=-RP.TIPS.chill?['chill']:[]);boom(home,py,e.e,e.solid,now);strike(home,py,ring(e.e),{tags:hot,leaps:0},e.e)}}S.seen=i}
+  let px=home,alive=1;const t=el-done;
+  if(t>0){
+    if(o.moving){const wait=o.sudden?520:0,sp=(.25+o.speed*.42)*W/1000,end=o.tags.has('pierce')?W*1.1:BX()+(o.armed?0:U);
+      px=Math.min(end,home+Math.max(0,t-wait)*sp);if(o.sudden&&t<wait)px+=Math.sin(now/22)*3;
+      if(!o.armed)strike(px,py,Math.max(p.r*U,16)+20,o,0);
+      if(px>=end&&!S.hitAt)S.hitAt=now}
+    else{ // bodies walk in, to show what standing in it does
+      const go=S.D[0];if(go.hit<1&&!go.vx){go.x+=(px-go.x)*.03;go.y+=(py-go.y)*.03}
+      if(!o.armed)strike(px,py,p.r*U,o,0);if(!S.hitAt&&(Math.hypot(go.x-px,go.y-py)<p.r*U+12||t>1500))S.hitAt=now}
+    if(S.hitAt&&o.armed&&!S.fired.has('b')){S.fired.add('b');const e=Math.max(.6,o.stored);boom(px,py,e,o.body==='solid',now);strike(px,py,ring(e),o,e);S.gone=now}
+    if(Math.abs(o.p.g)>.7)for(const d of S.D){const dx=px-d.x,dy=py-d.y,l=Math.hypot(dx,dy);if(l<W*.24&&l>p.r*U*.5+8){const k=-Math.sign(o.p.g)*Math.min(3,Math.abs(o.p.g))*.35;d.x+=dx/l*k*2;d.y+=dy/l*k*1.6}}
+    if(S.gone)alive=Math.max(0,1-(now-S.gone)/180);else if(S.hitAt&&o.moving&&!o.tags.has('cling'))alive=Math.max(.0,1-(now-S.hitAt)/1400);
+  }
+  for(const d of S.D){d.x+=d.vx;d.y+=d.vy;d.vx*=.88;d.vy*=.88;d.x=Math.min(W-12,d.x);d.y=Math.max(20,Math.min(H-20,d.y))}
+  const tone=d=>d.fx.has('freeze')?'#c4ecf4':d.fx.has('chill')?'#93b9c6':d.fx.has('sear')?'#ff8a4a':d.fx.has('burn')?'#d9764b':d.fx.has('live')?'#efe36a':d.fx.has('soak')?'#6c9fc6':'#8b8479';
+  for(const d of S.D){x.fillStyle='rgba(0,0,0,.28)';x.beginPath();x.ellipse(d.x+3,d.y+15,12,5,0,0,7);x.fill();x.fillStyle=tone(d);x.beginPath();x.ellipse(d.x,d.y+2,9,14,0,0,7);x.fill();x.beginPath();x.arc(d.x,d.y-15,6.5,0,7);x.fill();if(d.fx.has('burn')||d.fx.has('sear')){x.fillStyle='#ffc24d';for(let j=0;j<3;j++){const q=(now/420+j/3)%1;x.beginPath();x.arc(d.x+Math.sin(j*3+now/140)*6,d.y-4-q*20,4*(1-q),0,7);x.fill()}}}
+  if(alive>0)packet(p,i,px,py,alive,now);
+  for(const q of S.B){const k=(now-q.t)/700;if(k<0||k>1)continue;const R=(1-(1-k)**3)*ring(q.e);x.strokeStyle=rgba([255,226,170],1-k);x.lineWidth=14*(1-k)+1;x.beginPath();x.ellipse(q.x,q.y,R,R*.82,0,0,7);x.stroke();if(k<.25){x.fillStyle=rgba([255,244,214],.75-k*3);x.beginPath();x.ellipse(q.x,q.y,R*.9,R*.74,0,0,7);x.fill()}
+    for(let j=0;j<(q.solid?20:10);j++){const t=j*2.4,m=R*(1+.35*((j*.618)%1));x.fillStyle=q.solid?rgba([215,240,248],1-k):rgba([255,170,90],1-k);x.save();x.translate(q.x+Math.cos(t)*m,q.y+Math.sin(t)*m*.82);x.rotate(t);x.fillRect(-7,-1.5,q.solid?15:6,3);x.restore()}}
+  for(const [d,e,t] of S.L){const k=(now-t)/900;if(k>1)continue;x.strokeStyle=rgba([255,248,170],1-k);x.lineWidth=2.5;x.beginPath();x.moveTo(d.x,d.y);for(let j=1;j<8;j++)x.lineTo(d.x+(e.x-d.x)*j/8+(rnd()-.5)*16,d.y+(e.y-d.y)*j/8+(rnd()-.5)*16);x.lineTo(e.x,e.y);x.stroke()}
+  x.fillStyle='#f1ece2';x.font='500 20px Grenze, Georgia, serif';x.fillText(t<0?(i?S.w[i-1]||'':cap(core)):'',18,32);
+  if(!quick&&t<7000)raf=requestAnimationFrame(frame);
+}
+const ro=new ResizeObserver(()=>{if(Math.abs(cv.getBoundingClientRect().width-W)>2)cast()});
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({core,word,past:past.slice(-30),name:$('name').value,sig:$('sig').value,who:$('who').value}));
+const begin=d=>{if(d?.word){core=d.core;word=d.word;past=d.past||[];$('name').value=d.name||'';$('sig').value=d.sig||'0.05';$('who').value=d.who||'0'}draw();ro.observe(cv)};
+hot?.ready?hot.ready(begin):begin(hot?.data);
+}</script></body></html>
