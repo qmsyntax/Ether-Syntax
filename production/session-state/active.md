@@ -9,6 +9,9 @@ Feature: Phase 2 done; Phase 3 next
 Task: Waiting on Brent's play (the fun gate) and rulings
 <!-- /STATUS -->
 
+## 2027-01-01: rune physics lab (read this first)
+Brent's new direction: simplify runes to an underlying physics that is discovered, not a lexicon; add a dimensional pocket with gathering; a storyline is coming. Built on request: `prototypes/rune-physics/` (README has the findings; play `index.html`; `bash sweep.sh`). Nothing in `game/` changed and no design doc is written. Brent asked about a small language model for semi-random outcomes; the lab answers with wavering tipping points instead. Waiting on Brent: how it feels, same laws for everyone?, the story, what they like about the pocket.
+
 ## Where things stand
 - **Phase 0 (safe to build on): done**, v0.56.0-groundwork (2026-11-08). Crash-safe saves (`UserFiles`, schema 2,
   displacement), the one-command suite (`bash tools/test/run_all.sh`), the pinned physics engine, the build stamp,
