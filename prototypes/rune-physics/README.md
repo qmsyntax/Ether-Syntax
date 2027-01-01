@@ -17,8 +17,10 @@ know any combination. Results are read off the packet at the end. Energy is ledg
 ## Findings so far
 - 14 of 17 predictions hold; friction, lurch, tether, compression and backdraft come out unprompted.
   Failing: Tension (Bind, Hold stores nothing); "Loose first means nothing explodes" (sealed fire is still a bomb, so
-  Claude's claim was wrong); one measure of water does not conduct lightning better (it boils; three do).
-- Energy is conserved to 1e-14 over 279,620 skills. That bounds power: best skill about 4x the median per rune.
+  Claude's claim was wrong); one measure of water does not conduct lightning better (it takes three).
+- Changed after the first sweep: an energy leak was fixed, Contract now meets resistance, and added ether now takes up
+  room. That last one made Steam pass and Conduct fail. No prediction was edited.
+- Energy is conserved to 1e-14 over 279,620 skills. That bounds power: best skill up to 4 runes is about 4.5x the median per rune.
 - The game's five affinity axes cannot tell fire from lightning. A sixth, `charge`, was added for the prototype.
 - Different results: 590 at 3 runes, 7,188 seen in all, with new ones still turning up at 15. A "result" is how it is
   delivered + body + count + effects, so many are near neighbours. Effective number (by how evenly they are spread):

@@ -205,7 +205,7 @@ var RP = (() => {
   const NOUN = {solid: 'solid', liquid: 'liquid', gas: 'vapour', plasma: 'crackling air'};
   function describe(o) {
     const size = o.p.r > 1.9 ? 'wide, thin ' : o.p.r > 1.25 ? 'spreading ' : o.p.r < 0.55 ? 'tight, dense ' : '';
-    const lot = o.many === 'one' ? 'A ' + size + 'body of ' + NOUN[o.body] : (o.many === 'few' ? 'A few ' : 'A swarm of ') + size + (o.body === 'solid' ? 'shards' : o.body === 'liquid' ? 'drops' : 'wisps');
+    const lot = o.many === 'one' ? 'A ' + size + (o.body === 'solid' ? 'solid mass' : 'body of ' + NOUN[o.body]) : (o.many === 'few' ? 'A few ' : 'A swarm of ') + size + (o.body === 'solid' ? 'shards' : o.body === 'liquid' ? 'drops' : 'wisps');
     const one = o.many !== 'few';
     const go = {springs: ', wound tight where you left it, leaping at the first touch', bomb: ', flying sealed, bursting on whatever it hits', mine: ', sitting sealed where you left it, bursting when touched', jet: ', driven out in a jet', lunge: ', waiting, then gone all at once', thrown: o.speed > 1.8 ? ', flying fast' : ', flying', stands: ', staying where you put it'}[o.delivery];
     const E = {pierce: 'goes straight through', hurl: 'hurls bodies back', shove: 'shoves', sear: 'sears', burn: 'burns', freeze: 'freezes', chill: 'chills', pull: 'drags things in', push: 'holds things off', cling: 'clings to what it touches', soak: 'soaks', dazzle: 'dazzles', veil: 'hides what is in it', wall: 'blocks the way', rubble: 'litters the ground'};
