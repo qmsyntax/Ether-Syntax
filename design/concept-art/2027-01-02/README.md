@@ -12,4 +12,6 @@ between takes, so the kept images will not all reproduce exactly). No franchise,
 The four allies (Brent, 2027-01-02). `punk-APPROVED.jpg`: picked by Brent ("Thats good concept save that one off"). Made with
 `python tools/concept/concept_art.py <out> --model=chroma --only=21-punk --seeds=1 --style=style_cast --size=832x1216 --negative=negative_cast`.
 `big-man-APPROVED.jpg`: picked by Brent ("This is good for the guy"). Same command with `--only=32b-mechanic-doorway --style=style_pick`.
-The tech and the healer are still being tried (`style_pick` in the prompts file: his framing and light).
+`options-hacker.jpg`, `options-healer.jpg`: six variations each on the directions Brent picked (hacker 1, healer 3); waiting for a pick. Made on
+Z-Image (`--only=50a-hacker,...,51f-healer --seeds=1 --style=style_any --size=832x1216`), then `tools/concept/grade.py` for the men's teal and amber light.
+Repainting them in Chroma was tried and dropped: it kept the picture but made the faces worse.
