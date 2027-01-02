@@ -20,8 +20,8 @@ Working notes, not a design doc. "Brent" = he said it. "Claude" = suggested, not
 - Dungeons: the simulation creates a dungeon so beings can attempt to discover a prime. Not one-to-one literal (Brent: "thats too literal"); what the simulation does underneath is not defined by the dungeon. Unlisted ones are unsolved. What a trial tests: not decided ("the strength is obvious, but we will need to see").
 - Look: syntactors are floating orbs over the shoulder; grungy, in the direction of Blade Runner; the eye is digital. Concept art liked (`design/concept-art/2027-01-02/`).
 - Companions: four, two women and two men. The protagonist is either sex, chosen in character creation. Pictures: `design/concept-art/2027-01-02/companions/`. None has a name yet.
-  - **The healer**: the first ally and the primary healer. Petite, small frame, strawberry blonde, cute; an older knee-length dress. "Poor but classy." The 1950s nurse was tried and dropped; her look starts over.
-  - **The tech**: brunette, half her head shaved, blue-tipped ends; techy, tech noir, very cyberpunk. Hacker, with a lot of tech on her and a humanoid drone at her side.
+  - **The healer**: the first ally and the primary healer. Petite, small frame, strawberry blonde, cute; an older knee-length dress. "Poor but classy." Look picked by Brent: `companions/healer-APPROVED.jpg` (a salvage medic: patched teal dress, tool harness, a handmade healing glove of copper wire and warm lights).
+  - **The tech**: brunette, half her head shaved, blue-tipped ends; techy, tech noir, very cyberpunk. Hacker. Plays as the old-world summoner: "a pet caster, hacking and commanding a minion", a huge rusted humanoid robot. Look nearly picked (D); the eyepiece must be higher tech, not a monocle.
   - **The punk**: wiry and athletic, mohawk, toothpick in his mouth, punky, street smart. Look picked by Brent: `companions/punk-APPROVED.jpg`.
   - **The big man**: bruised, massive frame, bald, big beard, oil stains; working class, speaks plainly. Look picked by Brent: `companions/big-man-APPROVED.jpg`.
 - Rejected: plebs powering the Sieve; destined pairing of the two leads; dungeons as the inside of a syntactor's mind; the three offered answers for "what interrupted his breaking" and how much he remembers (come back to it).
@@ -37,4 +37,5 @@ Working notes, not a design doc. "Brent" = he said it. "Claude" = suggested, not
 - The companions are all grown adults (the healer is written and drawn at about 32).
 - Each companion answers the syntactor differently: the healer is kind to him (he has no defence against it), the tech wants to open him up, the punk insults him back, the big man treats him as a workmate.
 - Each has lost something to the same system: the healer does by hand what a locked medic syntactor does for the rich; the tech used to work on the breaking of infant ones and knows what it is; the big man was replaced by a manufacturing one; the punk steals and sells access.
+- The hacker could take over enemy machines and locked syntactors for a while, and swap bodies for her minion from what the crew salvages; if it falls she rebuilds it.
 - The healer's power: she never gets a corporate one. Either she heals with skill and supplies, or he lends her phrases, which costs him pride.

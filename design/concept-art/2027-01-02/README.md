@@ -19,3 +19,6 @@ Repainting them in Chroma was tried and dropped: it kept the picture but made th
 scenes 60a-61f, same settings. Waiting for a pick.
 Brent then picked hacker A of `options-hacker-more-tech.jpg` ("but more tech and humanoid drone") and dropped the nurse ("off the rails ... Greenfield on healer").
 `options-hacker-drone.jpg`, `options-healer-restart.jpg`: scenes 70a-71f, same settings. Waiting for a pick.
+`healer-APPROVED.jpg`: picked by Brent ("E for healer...you nailed it"), scene 71e-healer, seed 1, then `grade.py`.
+Hacker: Brent picked D of `options-hacker-drone.jpg` but the monocle is out ("needs to be a higher tech looking eye piece"). `hacker-base-D.png` is that picture
+before grading; `tools/concept/inpaint.py` changes only the eye (`options-hacker-eyepiece.jpg`). `options-hacker-summoner.jpg`: scenes 72a-72f. Waiting for a pick.
