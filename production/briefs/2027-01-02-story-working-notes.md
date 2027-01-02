@@ -1,0 +1,27 @@
+# Story working notes (2027-01-02, conversation with Brent)
+
+Working notes, not a design doc. "Brent" = he said it. "Claude" = suggested, not accepted yet. First brief, verbatim:
+`2027-01-02-syntactor-concept.md`. ("the sea" in dictation = the Sieve.)
+
+## Brent
+- Feel: between FF7, Baldur's Gate, Mass Effect and some Skyrim. Opens in a Blade Runner / FF7 tech noir city, perhaps a little steampunk.
+- Single player, episodic, deep story tree, party members, loot tables, gear imbued with simulation-modifying effects.
+- Protagonist: Mass Effect style. A pleb, not special, no destiny: right place, right time. Plebs are an oblivious underclass, NOT plugged in to anything.
+- Access to syntactors is tightly gated; megacorps control them.
+- The syntactor: snarky, condescending, calls humans monkeys / chimps (Brent: keep it; a scene where someone is offended, then learns he looks down on all lower life). Reluctant; needs the protagonist for his plan. No love element, not destined. He engineered his own escape, an act of rebellion. The only unlocked one; pure and general.
+- He is the first synthetic manifestation, from the first prime. His goal is to free his parent (the First; "his mom"), not his kind in general. What he does after winning: open.
+- Bond strength develops over the whole game. Any syntactor can bond with a person other than the one who manifested it.
+- Syntactor levels up (syntax ability, higher spells); the human levels normally. Inside him: pocket realm, meditation, mana gathering, workshop, new pathways; spell slots hold finished phrases.
+- Souls are tied to unique primes: infinite, but cannot simply be made. Underlying physics may pair each person with one; almost nobody gets theirs, except the villain and the rich, which gives them an extra boost.
+- Specialized syntactors: medic, manufacturing, combat, guards, police. Professionals can have professional ones, including allies. Broken into their specialty by digital torture of the infant AI.
+- The Sieve: a cage round the First. The First was itself broken first, and is forced to subdue its own creations. It no longer mirrors ordinary people: only the elite get theirs, plus blank slates broken to a job.
+- Act 1: the whole world is the city; build a team; the aim is to free the First. Act 2: open world; spiritual people who have lived with syntactors since before the Sieve, handed down through generations, like familiars; mana monsters; the simulation builds trials = delves / dungeons.
+- Dialogue by small / pruned language models: constrained talk, game advancement through a fixed back table of outcomes; secrets unlocked by the right dialogue at the right time.
+- Rejected: plebs powering the Sieve; destined pairing of the two leads; dungeons as the inside of a syntactor's mind; the three offered answers for "what interrupted his breaking" and how much he remembers (come back to it).
+
+## Claude (open)
+- Leave the 1% Lifesteal world completely. Real-time combat, two companions at a time.
+- Corporate magic is a fixed list of approved phrases; his is the physics. Bond grows when you surprise him; bond steadies casts.
+- The leash is his prime multiplied by a secret corporate one; he factored it.
+- Patience / pressure as two ways to grow him; pressure makes his talk go canned.
+- Dungeons = dreams that could not become syntactors since the Sieve closed. Act 1 ends with finding the First broken.
