@@ -20,8 +20,8 @@ Working notes, not a design doc. "Brent" = he said it. "Claude" = suggested, not
 - Dungeons: the simulation creates a dungeon so beings can attempt to discover a prime. Not one-to-one literal (Brent: "thats too literal"); what the simulation does underneath is not defined by the dungeon. Unlisted ones are unsolved. What a trial tests: not decided ("the strength is obvious, but we will need to see").
 - Look: syntactors are floating orbs over the shoulder; grungy, in the direction of Blade Runner; the eye is digital. Concept art liked (`design/concept-art/2027-01-02/`).
 - Companions: four, two women and two men. The protagonist is either sex, chosen in character creation. Pictures: `design/concept-art/2027-01-02/companions/`. None has a name yet.
-  - **The healer**: the first ally and the primary healer. Petite, small frame, strawberry blonde, cute; an older knee-length dress. "Poor but classy." She should be a nurse, 1950s style (Brent: "maybe").
-  - **The tech**: brunette, half her head shaved, blue-tipped ends; techy, tech noir, very cyberpunk. Hacker. "Add more tech."
+  - **The healer**: the first ally and the primary healer. Petite, small frame, strawberry blonde, cute; an older knee-length dress. "Poor but classy." The 1950s nurse was tried and dropped; her look starts over.
+  - **The tech**: brunette, half her head shaved, blue-tipped ends; techy, tech noir, very cyberpunk. Hacker, with a lot of tech on her and a humanoid drone at her side.
   - **The punk**: wiry and athletic, mohawk, toothpick in his mouth, punky, street smart. Look picked by Brent: `companions/punk-APPROVED.jpg`.
   - **The big man**: bruised, massive frame, bald, big beard, oil stains; working class, speaks plainly. Look picked by Brent: `companions/big-man-APPROVED.jpg`.
 - Rejected: plebs powering the Sieve; destined pairing of the two leads; dungeons as the inside of a syntactor's mind; the three offered answers for "what interrupted his breaking" and how much he remembers (come back to it).

@@ -17,3 +17,5 @@ Z-Image (`--only=50a-hacker,...,51f-healer --seeds=1 --style=style_any --size=83
 Repainting them in Chroma was tried and dropped: it kept the picture but made the faces worse.
 `options-hacker-more-tech.jpg`, `options-nurse.jpg`: next round after Brent ("Add more tech to hacker and healer should be a nurse...but 50s style maybe?"),
 scenes 60a-61f, same settings. Waiting for a pick.
+Brent then picked hacker A of `options-hacker-more-tech.jpg` ("but more tech and humanoid drone") and dropped the nurse ("off the rails ... Greenfield on healer").
+`options-hacker-drone.jpg`, `options-healer-restart.jpg`: scenes 70a-71f, same settings. Waiting for a pick.
