@@ -10,7 +10,10 @@
 #include "Components/SkyLightComponent.h"
 #include "Components/SpotLightComponent.h"
 #include "Components/StaticMeshComponent.h"
+#include "Animation/AnimInstance.h"
 #include "Animation/AnimSequence.h"
+#include "Components/AudioComponent.h"
+#include "Sound/SoundWave.h"
 #include "Engine/Engine.h"
 #include "Engine/StaticMesh.h"
 #include "Engine/SkeletalMesh.h"
@@ -112,14 +115,14 @@ UPointLightComponent* AStreet::Omni(FLinearColor C, float Cd, float Range, FVect
 void AStreet::Build()
 {
 	R.Initialize(7); auto Ms = [](const TCHAR* N) { return LoadObject<UStaticMesh>(nullptr, *FString::Printf(TEXT("/Engine/BasicShapes/%s.%s"), N, N)); }; Cube = Ms(TEXT("Cube")); Ball = Ms(TEXT("Sphere")); Tube = Ms(TEXT("Cylinder")); Flat = Ms(TEXT("Plane"));
-	Quad(FVector2D(60, 112), Base(TEXT("M_Ground")), FVector(0, 0, -28), FVector(0, 1, 0)); Wall(-1); Wall(1); FarEnd(); Stalls(); SignsUp(); Cables(); Litter();
+	Quad(FVector2D(60, 112), Base(TEXT("M_Ground")), FVector(0, 0, -28), FVector(0, 1, 0)); Wall(-1); Wall(1); FarEnd(); Stalls(); SignsUp(); Cables(); Litter(); Behind();
 }
-void AStreet::Wall(float Sd)
+void AStreet::Wall(float Sd, float From, int32 Count)
 {
 	const TCHAR* Fr[] = { TEXT("facade_a"), TEXT("facade_b"), TEXT("facade_c"), TEXT("facade_d"), TEXT("facade_e") }; auto* Metal = Grime(TEXT("rust"), FLinearColor(.55f, .55f, .55f), .6f, .8f); auto* Dark = Grime(TEXT("concrete"), FLinearColor(.5f, .52f, .52f), 0, .7f); auto* Ac = Grime(TEXT("rust"), FLinearColor(.9f, .95f, .9f), .3f, .6f, .9f); const FVector In(-Sd, 0, 0), Up(0, 1, 0), Al(0, 0, 1);
-	for (int32 C = 0; C < 13; C++)
+	for (int32 C = 0; C < Count; C++)
 	{
-		float Z = 5.f - C * 6, Ou = R.FRandRange(0, .5f);
+		float Z = From - C * 6, Ou = R.FRandRange(0, .5f);
 		for (int32 F = 0; F < 7; F++)
 		{
 			float Y = 6.3f + F * 6, X = Sd * (5.9f - Ou - (F ? R.FRandRange(-.2f, 1.f) : 0)); Quad(FVector2D(6, 6), Front(Fr[R.RandRange(0, 4)]), FVector(X, Y, Z), In); Box(FVector(3, 6, 5.98f), Dark, FVector(X + Sd * 1.52f, Y, Z)); Box(FVector(.35f, .28f, 6), Metal, FVector(X, Y - 3, Z));
@@ -131,6 +134,15 @@ void AStreet::Wall(float Sd)
 		float Sx = Sd * 5.75f; Quad(FVector2D(6, 3.4f), Front(R.FRand() < .5f ? TEXT("shop_a") : TEXT("shop_b")), FVector(Sx, 1.7f, Z), In); Box(FVector(2, 3.4f, 5.98f), Dark, FVector(Sx + Sd * 1.02f, 1.7f, Z)); Box(FVector(.5f, 3.4f, .4f), Metal, FVector(Sx, 1.7f, Z + 3));
 		Box(FVector(1.5f, .06f, 5), Grime(TEXT("rust"), FLinearColor(.8f, .85f, .88f), .5f, .9f, .8f), FVector(Sd * 4.9f, 3.25f, Z), FRotator(0, 0, -Sd * 9), true); if (C % 2 == 0) Quad(FVector2D(.9f, 1.3f), Pic(FString::Printf(TEXT("poster_%d"), 1 + (C / 2 + (Sd > 0)) % 4), 0, .6f), FVector(Sx - Sd * .27f, 1.6f, Z + 2.55f), In);
 	}
+}
+/** The street behind him, which only the close-ups look at. Built last, so the rest stays exactly as it was. */
+void AStreet::Behind()
+{
+	R.Initialize(23); Wall(-1, 35, 5); Wall(1, 35, 5); const FVector Bk(0, 0, -1);
+	struct S { const TCHAR* N; float X, Y, Z, H; FLinearColor C; }; for (S V : { S{ TEXT("bar"), -2.6f, 3.6f, 13, 2.0f, FLinearColor(1, .08f, .35f) }, S{ TEXT("noodles"), 3.0f, 3.1f, 10, 1.0f, FLinearColor(1, .42f, .08f) }, S{ TEXT("hotel"), 2.6f, 5.5f, 19, 3.6f, FLinearColor(.08f, .75f, .95f) }, S{ TEXT("open"), -3.3f, 2.6f, 20, .9f, FLinearColor(.12f, 1, .4f) }, S{ TEXT("pharmacy"), -1.9f, 5.2f, 27, 2.4f, FLinearColor(.12f, 1, .4f) } })
+	{ auto* Tx = Tex(FString("sign_") + V.N); float W = V.H * Tx->GetSizeX() / Tx->GetSizeY(); FVector At(V.X, V.Y, V.Z); Quad(FVector2D(W, V.H), Pic(FString("sign_") + V.N, 3.2f, .01f, true), At, Bk); Rect(V.C, 3 + W * V.H * 3.5f, 9, At - FVector(0, 0, .12f), Bk, FVector2D(W, V.H), 1.2f); }
+	for (float Z : { 9.f, 15.f, 22.f }) for (float Sd : { -1.f, 1.f }) { for (int32 B = 0; B < 3; B++) Dot(FVector(.1f, .11f, .1f), Glow(FLinearColor(1, .55f, .2f), 14), FVector(Sd * 3, 2.05f, Z + B), false); Omni(FLinearColor(1, .5f, .16f), 14, 6, FVector(Sd * 3, 1.9f, Z + 1), 1.3f); }
+	Box(FVector(14, 30, 1), Grime(TEXT("rust"), FLinearColor(.25f, .25f, .27f)), FVector(0, 15, 39));
 }
 void AStreet::FarEnd()
 {
@@ -200,22 +212,37 @@ AActor* AStreetMode::Person(bool bF, FLinearColor Coat, FVector At, float Dir, b
 		TArray<FVector> Sv, Sn; TArray<int32> Si; TubeMesh({ FVector(0, 0, 100), FVector(0, 0, 211) }, .7f, Sv, Si, Sn); for (int32 K = 0; K < 8; K++) { float W = K * TWO_PI / 8; TubeMesh({ FVector(0, 0, 211), FVector(FMath::Cos(W) * 29, FMath::Sin(W) * 29, 205.5f), FVector(FMath::Cos(W) * 58, FMath::Sin(W) * 58, 187.5f) }, .35f, Sv, Si, Sn); } P->CreateMeshSection_LinearColor(1, Sv, Si, Sn, E, C, Tg, false); P->SetMaterial(1, Mt); P->SetRelativeLocationAndRotation(FVector(14, 16, 0), FRotator(4, 0, 3)); }
 	return A;
 }
+/** The MetaHuman, if he has been made (py/step3 to step6); otherwise the stand-in stays. */
+void AStreetMode::Bring()
+{
+	UClass* C = LoadClass<AActor>(nullptr, TEXT("/Game/MetaHumans/Hero/BP_Hero.BP_Hero_C")); if (!C || FParse::Param(FCommandLine::Get(), TEXT("noman"))) return;
+	Man = GetWorld()->SpawnActor<AActor>(C); if (!Man) return; Man->AttachToActor(Hero, FAttachmentTransformRules::KeepRelativeTransform); Man->SetActorRelativeLocation(FVector::ZeroVector); Man->SetActorRelativeRotation(FRotator(0, -90, 0)); Body->SetVisibility(false); Body->SetCastShadow(false);
+	TInlineComponentArray<USceneComponent*> All(Man); for (auto* S : All) { S->SetMobility(EComponentMobility::Movable); auto* K = Cast<USkeletalMeshComponent>(S); UE_LOG(LogTemp, Display, TEXT("NEON part %s (%s) on %s, anim %s"), *S->GetName(), *S->GetClass()->GetName(), S->GetAttachParent() ? *S->GetAttachParent()->GetName() : TEXT("-"), K && K->GetAnimInstance() ? *K->GetAnimInstance()->GetClass()->GetName() : TEXT("-")); if (K && K->GetName() == TEXT("Face")) ManFace = K; if (K && K->GetName() == TEXT("Body")) ManBody = K; if (K) { K->SetCollisionEnabled(ECollisionEnabled::NoCollision); K->VisibilityBasedAnimTickOption = EVisibilityBasedAnimTickOption::AlwaysTickPoseAndRefreshBones; } }
+	for (auto* S : All) if (auto* K = ::Cast<USkeletalMeshComponent>(S)) if (K != ManFace && K != ManBody) for (int32 I = 0; I < K->GetNumMaterials(); I++) { auto* D = K->CreateAndSetMaterialInstanceDynamic(I); TArray<FMaterialParameterInfo> Inf; TArray<FGuid> Id; D->GetAllVectorParameterInfo(Inf, Id); for (auto& X : Inf) { if (X.Name.ToString().Contains(TEXT("color"))) D->SetVectorParameterValue(X.Name, FLinearColor(.018f, .017f, .018f)); } }
+	Talk = Anim(TEXT("/Game/Voice/Talk.Talk")); const TCHAR* Idle = TEXT("/MetaHumanCharacter/Optional/Animation/TemplateAnimations/Technical_Loops/Idle/mhc_mh001_fmn_b_idle.mhc_mh001_fmn_b_idle"); if (ManBody) ManBody->PlayAnimation(Anim(Idle), true);
+	Voice = NewObject<UAudioComponent>(Man); Voice->bAutoActivate = false; Voice->bAllowSpatialization = false; Voice->SetSound(LoadObject<USoundWave>(nullptr, TEXT("/Game/Voice/line.line"))); Put(Man, Voice); Say(0);
+}
+void AStreetMode::Say(float From) { if (!ManFace || !Talk) return; TalkT = From; ManFace->PlayAnimation(Talk, false); ManFace->SetPosition(From, false); if (Voice) Voice->Play(From); }
+FVector AStreetMode::Eyes() const { return ManFace && ManFace->DoesSocketExist("FACIAL_C_FacialRoot") ? ManFace->GetSocketLocation("FACIAL_C_FacialRoot") : Hero->GetActorLocation() + FVector(8, 0, 170); }
 void AStreetMode::BeginPlay()
 {
-	Super::BeginPlay(); auto* W = GetWorld(); St = W->SpawnActor<AStreet>(); St->Build(); const TCHAR* Cmd = FCommandLine::Get(); bShots = FParse::Param(Cmd, TEXT("shots")); bPerf = FParse::Param(Cmd, TEXT("perf")); bAuto = bShots || bPerf;
+	Super::BeginPlay(); auto* W = GetWorld(); St = W->SpawnActor<AStreet>(); St->Build(); const TCHAR* Cmd = FCommandLine::Get(); bShots = FParse::Param(Cmd, TEXT("shots")); bPerf = FParse::Param(Cmd, TEXT("perf")); bFilm = FParse::Param(Cmd, TEXT("film")); bAuto = bShots || bPerf || bFilm;
 	auto* Holder = W->SpawnActor<AActor>(); auto* Ro = NewObject<USceneComponent>(Holder); Holder->SetRootComponent(Ro); Ro->RegisterComponent();
 	auto* Fog = NewObject<UExponentialHeightFogComponent>(Holder); Put(Holder, Fog); Fog->SetFogDensity(.095f); Fog->SetFogHeightFalloff(.02f); Fog->SetFogInscatteringColor(FLinearColor(.004f, .012f, .014f)); Fog->SetVolumetricFog(true); Fog->SetVolumetricFogScatteringDistribution(.45f); Fog->SetVolumetricFogAlbedo(FColor(200, 225, 225)); Fog->SetVolumetricFogExtinctionScale(1); Fog->SetVolumetricFogDistance(8000);
 	auto* Sky = NewObject<USkyLightComponent>(Holder); Sky->SourceType = SLS_SpecifiedCubemap; Sky->SetCubemap(LoadObject<UTextureCube>(nullptr, TEXT("/Engine/EngineResources/GrayTextureCube.GrayTextureCube"))); Sky->SetMobility(EComponentMobility::Movable); Sky->SetLightColor(FLinearColor(.35f, .6f, .66f)); Sky->SetIntensity(.12f); Sky->SetVolumetricScatteringIntensity(.3f); Put(Holder, Sky);
 	Post = NewObject<UPostProcessComponent>(Holder); Post->bUnbound = true; auto& P = Post->Settings; P.bOverride_AutoExposureMethod = true; P.AutoExposureMethod = AEM_Manual; P.bOverride_AutoExposureApplyPhysicalCameraExposure = true; P.AutoExposureApplyPhysicalCameraExposure = false; P.bOverride_AutoExposureBias = true; P.AutoExposureBias = 1.5f; P.bOverride_BloomIntensity = true; P.BloomIntensity = .6f; P.bOverride_VignetteIntensity = true; P.VignetteIntensity = .55f; P.bOverride_SceneFringeIntensity = true; P.SceneFringeIntensity = .8f; P.bOverride_FilmGrainIntensity = true; P.FilmGrainIntensity = .35f;
 	P.bOverride_ColorGainShadows = true; P.ColorGainShadows = FVector4(.86f, 1.02f, 1.07f, 1); P.bOverride_ColorContrast = true; P.ColorContrast = FVector4(1, 1, 1, 1.08f); P.bOverride_LumenFinalGatherQuality = true; P.LumenFinalGatherQuality = 1; P.bOverride_MotionBlurAmount = true; P.MotionBlurAmount = 0; P.bOverride_LumenReflectionQuality = true; P.LumenReflectionQuality = 1; Put(Holder, Post);
 	Fill = NewObject<USpotLightComponent>(Holder); Fill->SetIntensityUnits(ELightUnits::Candelas); Fill->SetIntensity(140); Fill->SetLightColor(FLinearColor(.72f, .9f, .95f)); Fill->SetAttenuationRadius(1600); Fill->SetOuterConeAngle(40); Fill->SetInnerConeAngle(5); Fill->SetVolumetricScatteringIntensity(0); Fill->SetSpecularScale(.25f); Fill->SetCastShadows(true); Fill->SetWorldRotation(FRotator(-90, 0, 0)); Put(Holder, Fill);
+	// portrait lights, only for the close-ups: a soft cold key like the big screen's, and a warm-pink edge from the signs
+	auto Soft = [&](FLinearColor C, float Sz) { auto* L = NewObject<URectLightComponent>(Holder); L->SetIntensityUnits(ELightUnits::Candelas); L->SetLightColor(C); L->SetSourceWidth(Sz); L->SetSourceHeight(Sz * 1.3f); L->SetBarnDoorLength(0); L->SetAttenuationRadius(450); L->SetVolumetricScatteringIntensity(0); L->SetCastShadows(true); Put(Holder, L); return L; };
+	Key = Soft(FLinearColor(.66f, .9f, 1), 70); Key->SetIntensity(1.5f); Rim = Soft(FLinearColor(1, .22f, .42f), 40); Rim->SetIntensity(4);
 	Rain = NewObject<UInstancedStaticMeshComponent>(Holder); Rain->SetStaticMesh(LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Plane.Plane"))); Rain->SetMaterial(0, Base(TEXT("M_Rain"))); Rain->SetCastShadow(false); Rain->SetCollisionEnabled(ECollisionEnabled::NoCollision); Rain->SetBoundsScale(200); Put(Holder, Rain); TArray<FTransform> X; for (int32 I = 0; I < 5000; I++) X.Add(FTransform(FVector(I * .1f, 0, 200))); Rain->AddInstances(X, false);
 	Hero = Person(false, FLinearColor(.12f, .075f, .045f), FVector(-.3f, 0, 1.5f), 0, false, false); Body = Hero->FindComponentByClass<USkeletalMeshComponent>(); Orb = W->SpawnActor<AOrb>(); FRandomStream R(11); const FLinearColor Coats[] = { { .06f,.07f,.08f }, { .12f,.1f,.08f }, { .05f,.08f,.09f }, { .16f,.13f,.09f }, { .1f,.05f,.05f } };
 	for (int32 I = 0; I < 20; I++) { bool bF = R.FRand() < .45f; if (I < 5) { const FVector2f S[] = { { -1, 2.5f }, { 1, .5f }, { -1, -4.5f }, { 1, -7 }, { -1, -12 } }; People.Add({ Person(bF, Coats[R.RandRange(0, 4)], FVector(S[I].X * 4.37f, 0, S[I].Y + .3f), S[I].X > 0 ? -90 : 90, false, false), 0, 0 }); continue; }
 		float L = R.FRandRange(-2.3f, 2.3f); if (FMath::Abs(L) < .7f) L += 1.2f * FMath::Sign(L); float D = R.FRand() < .55f ? -1.f : 1.f; bool bStill = R.FRand() < .3f; if (bStill) L = FMath::Sign(L) * 2.35f; People.Add({ Person(bF, Coats[R.RandRange(0, 4)], FVector(L, 0, R.FRandRange(-20, -2.5f)), bStill ? (L > 0 ? 90.f : -90.f) : D < 0 ? 0.f : 180.f, !bStill, I % 2 == 0 || I == 13 || I == 9), bStill ? 0.f : (float)R.FRandRange(.8f, 1.25f), (float)D }); }
 	Cam = W->SpawnActor<ACameraActor>(); Cam->GetCameraComponent()->bConstrainAspectRatio = false; if (auto* PC = W->GetFirstPlayerController()) { PC->SetViewTarget(Cam); PC->SetShowMouseCursor(!bAuto); } GEngine->Exec(W, TEXT("DisableAllScreenMessages")); GEngine->Exec(W, TEXT("t.MaxFPS 0")); GEngine->Exec(W, TEXT("r.VSync 0")); SetQ(1);
-	if (bShots) { FString O; if (!FParse::Value(Cmd, TEXT("only="), O, false)) O = "high,street,over,orb,hero,wide"; O.ParseIntoArray(Plan, TEXT(",")); } if (bPerf) for (int32 Qn : { 1, 2, 3 }) for (const TCHAR* M : { TEXT("high"), TEXT("street"), TEXT("over") }) { PerfQ.Add(Qn); PerfM.Add(M); }
-	Look(1, true);
+	if (bShots) { FString O; if (!FParse::Value(Cmd, TEXT("only="), O, false)) O = "high,street,over,orb,face,hero,wide"; O.ParseIntoArray(Plan, TEXT(",")); } if (bPerf) for (int32 Qn : { 1, 2, 3 }) for (const TCHAR* M : { TEXT("high"), TEXT("street"), TEXT("over"), TEXT("face") }) { PerfQ.Add(Qn); PerfM.Add(M); }
+	Bring(); Look(1, true);
 }
 void AStreetMode::SetQ(int32 N)
 {
@@ -223,11 +250,11 @@ void AStreetMode::SetQ(int32 N)
 }
 void AStreetMode::Look(float Dt, bool bSnapIt)
 {
-	FVector H = Hero->GetActorLocation(), At, To; float Fov = 40, Dof = 0; St->HighView(Mode == "high", -H.X / 100); Fill->SetVisibility(Mode == "high"); Fill->SetWorldLocation(H + G(0, 9, 2.5f)); Post->Settings.AutoExposureBias = Mode == "high" ? 2.2f : 1.5f; Orb->Lamp = Mode == "high" ? 2 : .6f; Orb->bSnap = Mode == "talk";
+	FVector H = Hero->GetActorLocation(), At, To; float Fov = 40, Dof = 0; St->HighView(Mode == "high", -H.X / 100); Fill->SetVisibility(Mode == "high"); Fill->SetWorldLocation(H + G(0, 9, 2.5f)); Post->Settings.AutoExposureBias = Mode == "high" ? 2.2f : 1.5f; Orb->Lamp = Mode == "high" ? 2 : .6f; const bool Close = Mode == "talk" && (Shot == "face" || Shot == "hero"); if (Close) Post->Settings.AutoExposureBias = .25f; Key->SetVisibility(Close); Rim->SetVisibility(Close); if (Close) { FVector E = Eyes(), K1 = E + G(-.85f, .55f, -.85f), K2 = E + G(.7f, .35f, .7f); Key->SetWorldLocationAndRotation(K1, (E - K1).Rotation()); Rim->SetWorldLocationAndRotation(K2, (E - K2).Rotation()); } Orb->bSnap = Mode == "talk";
 	FVector Os = H + G(-.44f, 1.72f, .18f); FVector Ol = H + G(0, 1.4f, -9);
 	if (Mode == "high") { At = G(0, 8.8f, 7.6f); To = G(0, .6f, -1); } else if (Mode == "street") { At = G(.55f, 1.62f, 2.5f); To = G(.35f, 2.35f, -6); Fov = 50; }
 	else { bSnapIt = true; Os = H + G(-.42f, 1.80f, .05f); FVector O = Os - H; Ol = H + G(0, 1.6f, 0);
-		if (Shot == "over") { At = G(.10f, 1.5f, 1.45f); To = G(-.08f, 2, -3); Fov = 42; Dof = 160; Ol = H + At + G(-.25f, .1f, 0); } else if (Shot == "orb") { At = O + G(.14f, -.02f, .60f); To = O + G(.05f, -.02f, 0); Fov = 38; Dof = 52; Ol = H + At; } else if (Shot == "hero") { At = G(-.62f, 1.66f, -.98f); To = G(.1f, 1.57f, .1f); Fov = 32; Dof = 110; } else { At = G(-1.9f, .45f, 2.6f); To = G(.5f, 2.3f, -3); Fov = 62; } }
+		if (Shot == "over") { At = G(.10f, 1.5f, 1.45f); To = G(-.08f, 2, -3); Fov = 42; Dof = 160; Ol = H + At + G(-.25f, .1f, 0); } else if (Shot == "orb") { At = O + G(.14f, -.02f, .60f); To = O + G(.05f, -.02f, 0); Fov = 38; Dof = 52; Ol = H + At; } else if (Shot == "face") { FVector E = Hero->GetActorRotation().UnrotateVector(Eyes() - H); E.Y = 0; At = E + G(-.17f, .035f, -.64f); To = E + G(.02f, .035f, 0); Fov = 33; Dof = 62; } else if (Shot == "hero") { At = G(-.62f, 1.66f, -.98f); To = G(.1f, 1.57f, .1f); Fov = 32; Dof = 110; } else { At = G(-1.9f, .45f, 2.6f); To = G(.5f, 2.3f, -3); Fov = 62; } }
 	Orb->Spot = Os; Orb->LookAt = Ol; At += H; To += H; FQuat Qt = (To - At).Rotation().Quaternion(); float K = bSnapIt ? 1 : 1 - FMath::Exp(-Dt * 7); Cam->SetActorLocationAndRotation(FMath::Lerp(Cam->GetActorLocation(), At, K), FQuat::Slerp(Cam->GetActorQuat(), Qt, K)); auto* C = Cam->GetCameraComponent(); C->SetFieldOfView(FMath::RadiansToDegrees(2 * FMath::Atan(FMath::Tan(FMath::DegreesToRadians(Fov / 2)) * 16 / 9)));
 	auto& P = C->PostProcessSettings; P.bOverride_DepthOfFieldFocalDistance = P.bOverride_DepthOfFieldFstop = Dof > 0; P.DepthOfFieldFocalDistance = Dof; P.DepthOfFieldFstop = 2.2f;
 }
@@ -238,15 +265,22 @@ void AStreetMode::Tick(float Dt)
 	{
 		FVector Go(PC->IsInputKeyDown(EKeys::W) - PC->IsInputKeyDown(EKeys::S), PC->IsInputKeyDown(EKeys::D) - PC->IsInputKeyDown(EKeys::A), 0); if (Mode == "talk") Go = FVector::ZeroVector; bool b = !Go.IsNearlyZero(); if (b != bWalk) { bWalk = b; Body->PlayAnimation(Anim(b ? TEXT("/Game/Characters/Mannequins/Anims/Unarmed/Jog/MF_Unarmed_Jog_Fwd.MF_Unarmed_Jog_Fwd") : TEXT("/Game/Characters/Mannequins/Anims/Unarmed/MM_Idle.MM_Idle")), true); }
 		if (b) { FVector L = Hero->GetActorLocation() + Go.GetSafeNormal() * 410 * Dt; L.Y = FMath::Clamp(L.Y, -290.0, 290.0); L.X = FMath::Clamp(L.X, -600.0, 4200.0); Hero->SetActorLocation(L); Hero->SetActorRotation(FMath::RInterpTo(Hero->GetActorRotation(), Go.Rotation(), Dt, 12)); }
-		if (PC->WasInputKeyJustPressed(EKeys::Tab)) Mode = Mode == "high" ? "street" : "high"; if (PC->WasInputKeyJustPressed(EKeys::E)) { const TArray<FString> S = { "over", "orb", "hero", "wide" }; if (Mode != "talk") { Mode = "talk"; Shot = "over"; Hero->SetActorRotation(FRotator::ZeroRotator); } else if (Shot == "wide") Mode = "street"; else Shot = S[S.Find(Shot) + 1]; }
+		if (PC->WasInputKeyJustPressed(EKeys::Tab)) Mode = Mode == "high" ? "street" : "high"; if (PC->WasInputKeyJustPressed(EKeys::E)) { const TArray<FString> S = { "over", "orb", "face", "hero", "wide" }; if (Mode != "talk") { Mode = "talk"; Shot = "over"; Hero->SetActorRotation(FRotator::ZeroRotator); } else if (Shot == "wide") Mode = "street"; else Shot = S[S.Find(Shot) + 1]; if (Shot == "face" && Mode == "talk") Say(0); }
 		if (PC->WasInputKeyJustPressed(EKeys::F1)) SetQ(1); if (PC->WasInputKeyJustPressed(EKeys::F2)) SetQ(2); if (PC->WasInputKeyJustPressed(EKeys::F3)) SetQ(3); if (PC->WasInputKeyJustPressed(EKeys::Escape)) FPlatformMisc::RequestExit(false);
 	}
-	Look(Dt, false); if (bAuto) Auto(Dt);
+	if (bFilm) { Film(Dt); Look(Dt, false); return; } Look(Dt, false); if (bAuto) Auto(Dt);
 }
 void AStreetMode::Auto(float Dt)
 {
-	StepT += Dt; auto Aim = [&](const FString& M) { bool b = M == "high" || M == "street"; Mode = b ? M : FString("talk"); if (!b) Shot = M; };
+	StepT += Dt; auto Aim = [&](const FString& M) { if (M.StartsWith(TEXT("t"))) { Mode = "talk"; Shot = "face"; if (ManFace) { if (!ManFace->bPauseAnims) { ManFace->SetPosition(FCString::Atof(*M.Mid(1)), false); ManFace->SetPlayRate(0); } } return; } bool b = M == "high" || M == "street"; Mode = b ? M : FString("talk"); if (!b) Shot = M; };
 	if (bShots) { if (Step >= Plan.Num()) { if (StepT > 1.5f) FPlatformMisc::RequestExit(false); return; } Aim(Plan[Step]); float Wait = Step ? 2.5f : 9.f; if (StepT > Wait && !bAsked) { bAsked = true; FString F = FPaths::ConvertRelativePathToFull(FPaths::ProjectDir()) + "shots/" + Plan[Step] + ".png"; FScreenshotRequest::RequestScreenshot(F, false, false); UE_LOG(LogTemp, Display, TEXT("NEON shot %s"), *F); } if (StepT > Wait + .4f) { Step++; StepT = 0; bAsked = false; } return; }
 	if (Step >= PerfM.Num()) { FPlatformMisc::RequestExit(false); return; } if (StepT - Dt <= 0) { SetQ(PerfQ[Step]); Aim(PerfM[Step]); } float Warm = Step ? 2.5f : 10.f; if (StepT < Warm) { Frames = 0; Gpu = Worst = 0; T0 = FPlatformTime::Seconds(); return; } Frames++; Worst = FMath::Max(Worst, (double)Dt * 1000); Gpu += FPlatformTime::ToMilliseconds(RHIGetGPUFrameCycles());
 	double El = FPlatformTime::Seconds() - T0; if (El > 3) { FVector2D V; GEngine->GameViewport->GetViewportSize(V); UE_LOG(LogTemp, Display, TEXT("NEON PERF q=%d %-6s %dx%d fps %.0f gpu %.2f ms worst frame %.1f ms"), PerfQ[Step], *PerfM[Step], (int32)V.X, (int32)V.Y, Frames / El, Gpu / Frames, Worst); Step++; StepT = 0; }
+}
+/** Every frame of the spoken line to shots/film/, at a fixed 30 a second (run with -benchmark -fps=30); film.sh joins them with the sound. */
+void AStreetMode::Film(float Dt)
+{
+	FilmT += Dt; const float L = FilmT - 8; Mode = "talk"; Shot = L < 6.4f ? "face" : L < 9.9f ? "hero" : L < 16.1f ? "face" : "orb"; if (L < 0) { if (ManFace) ManFace->SetPosition(0, false); return; } if (FilmN == 0) { if (ManFace && Talk) ManFace->PlayAnimation(Talk, false); } Orb->Mood = L > 17 ? "angry" : "contempt";
+	if (L > 18.6f) { UE_LOG(LogTemp, Display, TEXT("NEON film %d frames"), FilmN); FPlatformMisc::RequestExit(false); return; }
+	FScreenshotRequest::RequestScreenshot(FPaths::ConvertRelativePathToFull(FPaths::ProjectDir()) + FString::Printf(TEXT("shots/film/%04d.png"), FilmN++), false, false);
 }

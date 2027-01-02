@@ -33,7 +33,7 @@ private:
 	void Add(const FString& Key, UStaticMesh* M, UMaterialInterface* Mt, const FTransform& X, bool bOver = false, bool bShadow = true); void Box(FVector Size, UMaterialInterface* M, FVector At, FRotator Rot = FRotator::ZeroRotator, bool bOver = false); void Cyl(float Rad, float H, UMaterialInterface* M, FVector At, FVector Axis, bool bOver = false, bool bShadow = true); void Dot(FVector Size, UMaterialInterface* M, FVector At, bool bShadow = true);
 	UStaticMeshComponent* Quad(FVector2D Size, UMaterialInterface* M, FVector At, FVector Facing, bool bShadow = false);
 	URectLightComponent* Rect(FLinearColor C, float Cd, float Range, FVector At, FVector Dir, FVector2D Size, float Fog = 1, bool bShadow = false); UPointLightComponent* Omni(FLinearColor C, float Cd, float Range, FVector At, float Fog = 1, bool bShadow = false);
-	void Wall(float Side); void FarEnd(); void Stalls(); void SignsUp(); void Cables(); void Litter(); void Strip(FVector At, float Len, FLinearColor C, float E, FVector Along, bool bFlick, bool bOver); void Steam(FVector At, float Size, int32 N);
+	void Wall(float Side, float From = 5, int32 Count = 13); void Behind(); void FarEnd(); void Stalls(); void SignsUp(); void Cables(); void Litter(); void Strip(FVector At, float Len, FLinearColor C, float E, FVector Along, bool bFlick, bool bOver); void Steam(FVector At, float Size, int32 N);
 	void Rope(TArray<FVector> P, float Rad, UMaterialInterface* M, bool bOver);
 };
 
@@ -45,7 +45,7 @@ public:
 	AStreetMode(); virtual void BeginPlay() override; virtual void Tick(float Dt) override;
 private:
 	struct FPerson { AActor* A; float Speed; float Dir; }; TArray<FPerson> People;
-	UPROPERTY() AStreet* St; UPROPERTY() AOrb* Orb; UPROPERTY() AActor* Hero; UPROPERTY() USkeletalMeshComponent* Body; UPROPERTY() ACameraActor* Cam; UPROPERTY() UPostProcessComponent* Post; UPROPERTY() USpotLightComponent* Fill; UPROPERTY() UInstancedStaticMeshComponent* Rain; UPROPERTY() AActor* Face;
+	UPROPERTY() AStreet* St; UPROPERTY() AOrb* Orb; UPROPERTY() AActor* Hero; UPROPERTY() USkeletalMeshComponent* Body; UPROPERTY() ACameraActor* Cam; UPROPERTY() UPostProcessComponent* Post; UPROPERTY() USpotLightComponent* Fill; UPROPERTY() URectLightComponent* Key; UPROPERTY() URectLightComponent* Rim; UPROPERTY() UInstancedStaticMeshComponent* Rain; UPROPERTY() AActor* Man = nullptr; UPROPERTY() USkeletalMeshComponent* ManFace = nullptr; UPROPERTY() USkeletalMeshComponent* ManBody = nullptr; UPROPERTY() class UAudioComponent* Voice = nullptr; UPROPERTY() class UAnimSequence* Talk = nullptr; float TalkT = -1;
 	FString Mode = "high", Shot = "over"; int32 Q = 1; bool bAuto = false, bWalk = false; float T = 0; int32 Step = 0; float StepT = 0; TArray<FString> Plan; TArray<FString> PerfM; TArray<int32> PerfQ; bool bShots = false, bPerf = false; double Gpu = 0; int32 Frames = 0; double Worst = 0; double T0 = 0; bool bAsked = false;
-	AActor* Person(bool bFemale, FLinearColor Coat, FVector At, float Dir, bool bWalks, bool bUmbrella); void Look(float Dt, bool bSnapIt); void SetQ(int32 N); void Auto(float Dt);
+	AActor* Person(bool bFemale, FLinearColor Coat, FVector At, float Dir, bool bWalks, bool bUmbrella); void Look(float Dt, bool bSnapIt); void Bring(); void Film(float Dt); bool bFilm = false; float FilmT = 0; int32 FilmN = 0; void Say(float From); FVector Eyes() const; void SetQ(int32 N); void Auto(float Dt);
 };
