@@ -33,3 +33,7 @@ Healer: `options-healer-in-action.jpg` = scenes 90a-90f. All waiting for a pick.
 Brent's picks after that round: big man F = `big-man-tank-APPROVED.jpg` (locked; replaces `big-man-APPROVED.jpg`), healer A = `healer-main-APPROVED.jpg`. Brent refused both thief sheets ("not good. Redo it").
 Thief redo, waiting for a pick: `options-thief-redo.jpg`, singles `thief-redo-A..H.jpg`. Scenes 92a-92f; A-E Z-Image (graded), F-H Chroma (`--style=style_pick`, not graded).
 C's see-through half was made with `tools/concept/vanish.py`. Scenes 91a-91f were too cheerful and were not shown.
+
+Brent on the redo: likes B's cybernetic glove, but "the design has drifted". So the glove went onto `punk-APPROVED.jpg` itself (`inpaint.py`; face and upper jacket untouched):
+`options-thief-glove.jpg`, singles `thief-glove-A..F.jpg`. A (seed 24) and B (seed 31) raise the arm: crop 0,400,760,1160, strength 1.0. C-F change only the hand (crop 0,740,440,1180, seeds 11-14);
+D-F then had the street behind the hand filled in by `tools/concept/thief_glove_cleanup.py` (one-off: its glove outlines fit these pictures only). New Chroma poses (93a-93c) drifted again and were not shown.
