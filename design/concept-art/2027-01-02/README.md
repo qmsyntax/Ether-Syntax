@@ -37,3 +37,8 @@ C's see-through half was made with `tools/concept/vanish.py`. Scenes 91a-91f wer
 Brent on the redo: likes B's cybernetic glove, but "the design has drifted". So the glove went onto `punk-APPROVED.jpg` itself (`inpaint.py`; face and upper jacket untouched):
 `options-thief-glove.jpg`, singles `thief-glove-A..F.jpg`. A (seed 24) and B (seed 31) raise the arm: crop 0,400,760,1160, strength 1.0. C-F change only the hand (crop 0,740,440,1180, seeds 11-14);
 D-F then had the street behind the hand filled in by `tools/concept/thief_glove_cleanup.py` (one-off: its glove outlines fit these pictures only). New Chroma poses (93a-93c) drifted again and were not shown.
+
+`thief-APPROVED.jpg`: A of `options-thief-glove.jpg`, picked by Brent ("A is good. That will work for now").
+Brent: "let's try varrying the races of each." `options-heritage-<hacker|healer|bigman|thief>.jpg`, singles in `heritage/`; the approved originals stay as they are. Waiting for a pick.
+Made with `tools/concept/heritage.py` (repaints the head of the approved picture, then darkens the other bare skin to match). Strength and seed of each, 1-6:
+hacker .76/31 .76/32 .76/33 .84/44 .84/45 .84/46; healer .76/31 .76/32 .76/33 .8/74 .76/35 .76/36; big man .76/31-36; thief .84/101 .84/102 .8/93 .84/104 .78/113 .78/121.
