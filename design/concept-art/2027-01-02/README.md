@@ -24,3 +24,8 @@ Hacker: Brent picked D of `options-hacker-drone.jpg` but the monocle is out ("ne
 before grading; `tools/concept/inpaint.py` changes only the eye (`options-hacker-eyepiece.jpg`). `options-hacker-summoner.jpg`: scenes 72a-72f. Waiting for a pick.
 Brent picked eyepiece 4, the visor ("but it needs to be kind of transparent and have a [bit] of a hud"). `options-hacker-visor.jpg` and `options-hacker-visor-full.jpg`:
 `inpaint.py` on `hacker-base-D.png`, crop 240,280,600,640, mask 330,412,494,484, seeds 7 12 23 31 44 58 (1-6), then `grade.py`. Waiting for a pick.
+`hacker-APPROVED.jpg`: visor 6 of `options-hacker-visor.jpg`, picked by Brent.
+Big man: now the melee tank with mechanical arms from the mines. Small arms were refused ("too small and look like prosthetics ... big and strong and industrial...like mining equipment").
+Brent likes D, E and F (`options-big-man-machine-arms.jpg`; ungraded `big-man-arms-D/E/F.png`): `inpaint.py` on a wider canvas, chest repainted afterwards. His face there is new, not the one in `big-man-APPROVED.jpg`.
+Thief (the punk): `options-thief-arm-and-eye.jpg` = `inpaint.py` on `punk-APPROVED.jpg`, arm then eye; `options-thief-in-action.jpg` = scenes 80a-80f.
+Healer: `options-healer-in-action.jpg` = scenes 90a-90f. All waiting for a pick.

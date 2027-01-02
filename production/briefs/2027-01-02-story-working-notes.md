@@ -21,9 +21,9 @@ Working notes, not a design doc. "Brent" = he said it. "Claude" = suggested, not
 - Look: syntactors are floating orbs over the shoulder; grungy, in the direction of Blade Runner; the eye is digital. Concept art liked (`design/concept-art/2027-01-02/`).
 - Companions: four, two women and two men. The protagonist is either sex, chosen in character creation. Pictures: `design/concept-art/2027-01-02/companions/`. None has a name yet.
   - **The healer**: the first ally and the primary healer. Petite, small frame, strawberry blonde, cute; an older knee-length dress. "Poor but classy." Look picked by Brent: `companions/healer-APPROVED.jpg` (a salvage medic: patched teal dress, tool harness, a handmade healing glove of copper wire and warm lights).
-  - **The tech**: brunette, half her head shaved, blue-tipped ends; techy, tech noir, very cyberpunk. Hacker. Plays as the old-world summoner: "a pet caster, hacking and commanding a minion", a huge rusted humanoid robot. Look nearly picked (D); she wears a see-through visor with a display in the glass, not a monocle.
-  - **The punk**: wiry and athletic, mohawk, toothpick in his mouth, punky, street smart. Look picked by Brent: `companions/punk-APPROVED.jpg`.
-  - **The big man**: bruised, massive frame, bald, big beard, oil stains; working class, speaks plainly. Look picked by Brent: `companions/big-man-APPROVED.jpg`.
+  - **The tech**: brunette, half her head shaved, blue-tipped ends; techy, tech noir, very cyberpunk. Hacker. Plays as the old-world summoner: "a pet caster, hacking and commanding a minion", a huge rusted humanoid robot. Look picked by Brent: `companions/hacker-APPROVED.jpg`; she wears a see-through visor with a display in the glass, not a monocle.
+  - **The punk**: wiry and athletic, mohawk, toothpick in his mouth, punky, street smart. Look picked by Brent: `companions/punk-APPROVED.jpg`. Plays as the thief; has cybernetics (an arm and an eye, being chosen).
+  - **The big man**: bruised, massive frame, bald, big beard, oil stains; working class, speaks plainly. Look picked by Brent: `companions/big-man-APPROVED.jpg`. Plays as the melee tank; mechanical arms from working the mines, "big and strong and industrial...like mining equipment" (D, E or F of `options-big-man-machine-arms.jpg`).
 - Rejected: plebs powering the Sieve; destined pairing of the two leads; dungeons as the inside of a syntactor's mind; the three offered answers for "what interrupted his breaking" and how much he remembers (come back to it).
 
 ## Claude (open)
