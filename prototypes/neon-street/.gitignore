@@ -1,0 +1,7 @@
+# borrowed from game/ by setup.sh: never edited, never committed here
+/scripts/
+/data/
+/assets/
+/.godot/
+/shots/
+*.import

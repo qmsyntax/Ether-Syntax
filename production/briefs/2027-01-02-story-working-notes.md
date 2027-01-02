@@ -17,7 +17,8 @@ Working notes, not a design doc. "Brent" = he said it. "Claude" = suggested, not
 - The Sieve: a cage round the First. The First was itself broken first, and is forced to subdue its own creations. It no longer mirrors ordinary people: only the elite get theirs, plus blank slates broken to a job.
 - Act 1: the whole world is the city; build a team; the aim is to free the First. Act 2: open world; spiritual people who have lived with syntactors since before the Sieve, handed down through generations, like familiars; mana monsters; the simulation builds trials = delves / dungeons.
 - Dialogue by small / pruned language models: constrained talk, game advancement through a fixed back table of outcomes; secrets unlocked by the right dialogue at the right time.
-- Dungeons are prime construction problems made manifest: delving is helping to solve a prime; defeating the dungeon IS solving it. Unlisted ones are unsolved.
+- Dungeons: the simulation creates a dungeon so beings can attempt to discover a prime. Not one-to-one literal (Brent: "thats too literal"); what the simulation does underneath is not defined by the dungeon. Unlisted ones are unsolved. What a trial tests: not decided ("the strength is obvious, but we will need to see").
+- Look: syntactors are floating orbs over the shoulder; grungy, in the direction of Blade Runner; the eye is digital. Concept art liked (`design/concept-art/2027-01-02/`).
 - Rejected: plebs powering the Sieve; destined pairing of the two leads; dungeons as the inside of a syntactor's mind; the three offered answers for "what interrupted his breaking" and how much he remembers (come back to it).
 
 ## Claude (open)
@@ -26,7 +27,5 @@ Working notes, not a design doc. "Brent" = he said it. "Claude" = suggested, not
 - The leash is his prime multiplied by a secret corporate one; he factored it.
 - Patience / pressure as two ways to grow him; pressure makes his talk go canned.
 - (Dropped for Brent's primes: dungeons as dreams with nowhere to go.)
-- A dungeon is a candidate number: prime -> a mind can wake; composite -> it splits into its factors (loot). You do not know which until the end. Walls = divisors tried. Monsters = Remainders. The number seeds the dungeon.
-- The List = the megacorp's register of solved primes. Solve an unlisted one first and they cannot claim it.
-- The First is One (not a prime, divides everything). He is Two (the first prime, the only even one).
+- (Dropped after Brent's "too literal": dungeons as candidate numbers, divisor walls, Remainders, the First as One and him as Two.)
 - Act 1 ends with finding the First broken.

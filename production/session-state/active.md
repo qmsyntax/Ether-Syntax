@@ -9,7 +9,10 @@ Feature: Phase 2 done; Phase 3 next
 Task: Waiting on Brent's play (the fun gate) and rulings
 <!-- /STATUS -->
 
-## 2027-01-01: rune physics lab (read this first)
+## 2027-01-02: new story, and the Godot test street (read this first)
+Brent's Syntactor story replaces the earlier direction: `production/briefs/2027-01-02-story-working-notes.md` (what Brent settled vs what is only suggested). Concept art: `design/concept-art/2027-01-02/`. Brent asked whether Godot is still right; the test is `prototypes/neon-street/` (README has findings and numbers; `Play Test Street.cmd` starts it). Result: the look and the speed both hold, recommendation is stay on Godot; Brent's verdict is pending. Nothing in `game/` changed. Weak spots are people (hair, faces that cannot move, coat), not the engine.
+
+## 2027-01-01: rune physics lab
 Brent's new direction: simplify runes to an underlying physics that is discovered, not a lexicon; add a dimensional pocket with gathering; a storyline is coming. Built on request: `prototypes/rune-physics/` (README has the findings; play `index.html`; `bash sweep.sh`). Nothing in `game/` changed and no design doc is written. Brent asked about a small language model for semi-random outcomes; the lab answers with wavering tipping points instead. Waiting on Brent: how it feels, same laws for everyone?, the story, what they like about the pocket.
 
 ## Where things stand
