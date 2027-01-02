@@ -39,3 +39,9 @@ Working notes, not a design doc. "Brent" = he said it. "Claude" = suggested, not
 - Each has lost something to the same system: the healer does by hand what a locked medic syntactor does for the rich; the tech used to work on the breaking of infant ones and knows what it is; the big man was replaced by a manufacturing one; the punk steals and sells access.
 - The hacker could take over enemy machines and locked syntactors for a while, and swap bodies for her minion from what the crew salvages; if it falls she rebuilds it.
 - The healer's power: she never gets a corporate one. Either she heals with skill and supplies, or he lends her phrases, which costs him pride.
+
+## Claude (open): companion backstory sketches, 2027-01-02, none accepted yet
+- **Healer.** Cleaned floors in a corporate hospital and learned healing by watching the locked medic syntactor work on the rich. Built her glove from its thrown-out parts; runs a free clinic in an old tram; the good dress was her mother's. Secret: a scrap of that medic is still alive in the glove. She does not know; the syntactor hears it.
+- **Hacker.** Was one of the people who broke infant syntactors to their jobs, and the best at it. Walked out with the last one on her table, too damaged to be a mind again, and put it in a rusted robot. Secret: the robot is that one. (Ours stays the only unlocked one.) The syntactor recognises her methods.
+- **Big man.** His arms belong to the mining company; he is years behind on the payments. A manufacturing syntactor took the crew's jobs. Secret: the company can switch his arms off, and one day does. (Kept clear of FF7: no destroyed home town, no gun arm, no child.)
+- **Thief.** Grew up on the roofs; sells ten-minute turns on stolen, locked syntactors. His glove was made for an executive and still opens that executive's doors. Secret: he joins because he was paid to steal the syntactor from you.

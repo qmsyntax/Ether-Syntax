@@ -44,3 +44,7 @@ Made with `tools/concept/heritage.py` (repaints the head of the approved picture
 hacker .76/31 .76/32 .76/33 .84/44 .84/45 .84/46; healer .76/31 .76/32 .76/33 .8/74 .76/35 .76/36; big man .76/31-36; thief .84/101 .84/102 .8/93 .84/104 .78/113 .78/121.
 
 Brent: "Keep them all saved off...we will decide later." `heritage/` holds seven per character: 0 = the approved original, 1-6 = the versions. Delete none.
+
+## backstreet/
+Brent: "let's do backstreet now...give me some sketches" (may have meant backstory; both were done). `options-backstreet.jpg`, singles A-F. Waiting for a reaction.
+`concept_art.py <out> --only=95a-street,... --style=style_street --size=1344x768`, then `grade.py`. Seeds: A-D 1, E 6 (`--style=style_rooftop`), F 2.
