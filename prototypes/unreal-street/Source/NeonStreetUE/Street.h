@@ -23,7 +23,7 @@ UCLASS() class AStreet : public AActor
 {
 	GENERATED_BODY()
 public:
-	AStreet(); void Build(); virtual void Tick(float Dt) override; void HighView(bool bHigh, float HeroZ); void Quality(int32 Q);
+	AStreet(); void Build(); virtual void Tick(float Dt) override; void HighView(bool bHigh, float HeroZ); TArray<FVector> Barriers(); void Quality(int32 Q);
 	struct FSign { float Z; UPrimitiveComponent* Face; UPrimitiveComponent* Box; }; TArray<FSign> Signs;
 	UPROPERTY() TArray<UPointLightComponent*> Lamps; UPROPERTY() TArray<UPrimitiveComponent*> Overhead;
 private:
@@ -44,6 +44,7 @@ UCLASS() class AStreetMode : public AGameModeBase
 public:
 	AStreetMode(); virtual void BeginPlay() override; virtual void Tick(float Dt) override;
 private:
+	friend class AFight; UPROPERTY() class AFight* Fight = nullptr;
 	struct FPerson { AActor* A; float Speed; float Dir; }; TArray<FPerson> People;
 	UPROPERTY() AStreet* St; UPROPERTY() AOrb* Orb; UPROPERTY() AActor* Hero; UPROPERTY() USkeletalMeshComponent* Body; UPROPERTY() ACameraActor* Cam; UPROPERTY() UPostProcessComponent* Post; UPROPERTY() USpotLightComponent* Fill; UPROPERTY() URectLightComponent* Key; UPROPERTY() URectLightComponent* Rim; UPROPERTY() UInstancedStaticMeshComponent* Rain; UPROPERTY() AActor* Man = nullptr; UPROPERTY() USkeletalMeshComponent* ManFace = nullptr; UPROPERTY() USkeletalMeshComponent* ManBody = nullptr; UPROPERTY() class UAudioComponent* Voice = nullptr; UPROPERTY() class UAnimSequence* Talk = nullptr; float TalkT = -1;
 	FString Mode = "high", Shot = "over"; int32 Q = 1; bool bAuto = false, bWalk = false; float T = 0; int32 Step = 0; float StepT = 0; TArray<FString> Plan; TArray<FString> PerfM; TArray<int32> PerfQ; bool bShots = false, bPerf = false; double Gpu = 0; int32 Frames = 0; double Worst = 0; double T0 = 0; bool bAsked = false;

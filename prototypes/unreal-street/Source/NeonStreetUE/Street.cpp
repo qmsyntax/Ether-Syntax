@@ -1,4 +1,5 @@
 #include "Street.h"
+#include "Fight.h"
 #include "Camera/CameraActor.h"
 #include "Camera/CameraComponent.h"
 #include "Components/ExponentialHeightFogComponent.h"
@@ -199,10 +200,16 @@ void AStreet::Tick(float Dt)
 	for (auto& F : Flicks) { float N = FMath::Sin(T * 31 + F.S) + FMath::Sin(T * 47 + F.S * 2) + FMath::Sin(T * 1.3f + F.S), On = N > 1.55f ? .12f : 1; F.L->SetIntensity(F.E * On); F.M->SetScalarParameterValue("Power", F.P * On); }
 }
 void AStreet::HighView(bool b, float Hz) { for (auto* C : Overhead) C->SetVisibility(!b); for (auto& S : Signs) { bool V = !b || S.Z < Hz - 9; S.Face->SetVisibility(V); S.Box->SetVisibility(V); } }
+/** Concrete road barriers for the fight, across the open stretch. Returns where they stand, so the fight can make them solid. */
+TArray<FVector> AStreet::Barriers()
+{
+	auto* C = Grime(TEXT("concrete"), FLinearColor(1.9f, 1.9f, 1.85f), 0, .8f, .8f); auto* Y = Glow(FLinearColor(1, .45f, .06f), 3); TArray<FVector> Out; for (FVector2D P : { FVector2D(-1.3f, -19), FVector2D(1.7f, -22.5f), FVector2D(-2.2f, -25), FVector2D(.3f, -28.6f), FVector2D(3.2f, -30), FVector2D(-3.1f, -32.6f), FVector2D(1.3f, -35.5f) })
+	{ Box(FVector(2.5f, .3f, .56f), C, FVector(P.X, .15f, P.Y)); Box(FVector(2.5f, .5f, .34f), C, FVector(P.X, .52f, P.Y)); Box(FVector(2.5f, .3f, .22f), C, FVector(P.X, .89f, P.Y)); for (float S : { -1.1f, 1.1f }) Box(FVector(.09f, .07f, .24f), Y, FVector(P.X + S, 1.06f, P.Y)); Out.Add(FVector(-P.Y * 100, P.X * 100, 52)); } return Out;
+}
 void AStreet::Quality(int32 Q) { for (int32 I = 0; I < Lamps.Num(); I++) Lamps[I]->SetCastShadows(I < (Q == 1 ? 4 : Q == 2 ? 2 : 0)); }
 
 // --- cameras, people, keys --------------------------------------------------------------------------------------------
-AStreetMode::AStreetMode() { PrimaryActorTick.bCanEverTick = true; DefaultPawnClass = nullptr; }
+AStreetMode::AStreetMode() { PrimaryActorTick.bCanEverTick = true; DefaultPawnClass = nullptr; HUDClass = AFightHud::StaticClass(); }
 static UAnimSequence* Anim(const TCHAR* P) { return LoadObject<UAnimSequence>(nullptr, P); }
 AActor* AStreetMode::Person(bool bF, FLinearColor Coat, FVector At, float Dir, bool bWalks, bool bUmb)
 {
@@ -243,6 +250,7 @@ void AStreetMode::BeginPlay()
 	Cam = W->SpawnActor<ACameraActor>(); Cam->GetCameraComponent()->bConstrainAspectRatio = false; if (auto* PC = W->GetFirstPlayerController()) { PC->SetViewTarget(Cam); PC->SetShowMouseCursor(!bAuto); } GEngine->Exec(W, TEXT("DisableAllScreenMessages")); GEngine->Exec(W, TEXT("t.MaxFPS 0")); GEngine->Exec(W, TEXT("r.VSync 0")); SetQ(1);
 	if (bShots) { FString O; if (!FParse::Value(Cmd, TEXT("only="), O, false)) O = "high,street,over,orb,face,hero,wide"; O.ParseIntoArray(Plan, TEXT(",")); } if (bPerf) for (int32 Qn : { 1, 2, 3 }) for (const TCHAR* M : { TEXT("high"), TEXT("street"), TEXT("over"), TEXT("face") }) { PerfQ.Add(Qn); PerfM.Add(M); }
 	Bring(); Look(1, true);
+	if (FParse::Param(Cmd, TEXT("fight"))) { bAuto = bShots = bPerf = bFilm = false; St->HighView(false, 0); Fill->SetVisibility(false); Key->SetVisibility(false); Rim->SetVisibility(false); Fight = W->SpawnActor<AFight>(); Fight->Begin(this); }
 }
 void AStreetMode::SetQ(int32 N)
 {
@@ -261,7 +269,7 @@ void AStreetMode::Look(float Dt, bool bSnapIt)
 void AStreetMode::Tick(float Dt)
 {
 	Super::Tick(Dt); T += Dt; for (auto& P : People) if (P.Speed > 0) { FVector L = P.A->GetActorLocation(); L.X -= P.Dir * P.Speed * Dt * 100; if (L.X > 2300 || L.X < -550) { P.Dir = -P.Dir; P.A->AddActorWorldRotation(FRotator(0, 180, 0)); L.X = FMath::Clamp(L.X, -550.0, 2300.0); } P.A->SetActorLocation(L); }
-	auto* PC = GetWorld()->GetFirstPlayerController(); if (!bAuto && PC)
+	if (Fight) return; auto* PC = GetWorld()->GetFirstPlayerController(); if (!bAuto && PC)
 	{
 		FVector Go(PC->IsInputKeyDown(EKeys::W) - PC->IsInputKeyDown(EKeys::S), PC->IsInputKeyDown(EKeys::D) - PC->IsInputKeyDown(EKeys::A), 0); if (Mode == "talk") Go = FVector::ZeroVector; bool b = !Go.IsNearlyZero(); if (b != bWalk) { bWalk = b; Body->PlayAnimation(Anim(b ? TEXT("/Game/Characters/Mannequins/Anims/Unarmed/Jog/MF_Unarmed_Jog_Fwd.MF_Unarmed_Jog_Fwd") : TEXT("/Game/Characters/Mannequins/Anims/Unarmed/MM_Idle.MM_Idle")), true); }
 		if (b) { FVector L = Hero->GetActorLocation() + Go.GetSafeNormal() * 410 * Dt; L.Y = FMath::Clamp(L.Y, -290.0, 290.0); L.X = FMath::Clamp(L.X, -600.0, 4200.0); Hero->SetActorLocation(L); Hero->SetActorRotation(FMath::RInterpTo(Hero->GetActorRotation(), Go.Rotation(), Dt, 12)); }
