@@ -1,6 +1,6 @@
 """Concept sketches on Brent's own ComfyUI (192.168.1.53:8188). Exploration only: nothing here is a game asset.
 
-python concept_art.py <out dir> [--model=zimage|chroma] [--only=name,...] [--seeds=1,2] [--style=style_grunge]
+python concept_art.py <out dir> [--model=zimage|chroma] [--only=name,...] [--seeds=1,2] [--style=style_grunge] [--size=832x1216] [--negative=negative_cast]
 Prompts are in concept_prompts.json. No franchise, artist or real person's name goes in a prompt; people are adults.
 """
 import json, sys, time, urllib.parse, urllib.request
@@ -29,7 +29,7 @@ def graph(text, seed, w, h):
               's': n('KSampler', model=['ms', 0], seed=seed, steps=9, cfg=1.0, sampler_name='res_multistep', scheduler='simple', positive=['pos', 0], negative=['neg', 0], latent_image=['lat', 0], denoise=1.0)}
     else:
         g |= {'m': n('UnetLoaderGGUF', unet_name='Chroma1-HD-Q6_K.gguf'), 'clip': n('CLIPLoader', clip_name='t5xxl_fp8_e4m3fn.safetensors', type='chroma'),
-              'ms': n('ModelSamplingAuraFlow', model=['m', 0], shift=1.0), 'neg': n('CLIPTextEncode', clip=['clip', 0], text=P['negative']),
+              'ms': n('ModelSamplingAuraFlow', model=['m', 0], shift=1.0), 'neg': n('CLIPTextEncode', clip=['clip', 0], text=P[opt.get('negative', 'negative')]),
               's': n('KSampler', model=['ms', 0], seed=seed, steps=26, cfg=3.8, sampler_name='euler', scheduler='beta', positive=['pos', 0], negative=['neg', 0], latent_image=['lat', 0], denoise=1.0)}
     return g
 
@@ -37,7 +37,7 @@ jobs = []
 for name, t in P['scenes'].items():
     if 'only' in opt and name not in opt['only'].split(','): continue
     for s in map(int, opt.get('seeds', '1,2').split(',')):
-        jobs.append((name, s, post('/prompt', {'prompt': graph(t + ' ' + P[opt.get('style', 'style')], 1000 + s * 77, 1344, 768)})['prompt_id']))
+        jobs.append((name, s, post('/prompt', {'prompt': graph(t + ' ' + P[opt.get('style', 'style')], 1000 + s * 77, *map(int, opt.get('size', '1344x768').split('x')))})['prompt_id']))
 for name, s, pid in jobs:
     while True:
         h = json.loads(get('/history/' + pid))

@@ -19,6 +19,11 @@ Working notes, not a design doc. "Brent" = he said it. "Claude" = suggested, not
 - Dialogue by small / pruned language models: constrained talk, game advancement through a fixed back table of outcomes; secrets unlocked by the right dialogue at the right time.
 - Dungeons: the simulation creates a dungeon so beings can attempt to discover a prime. Not one-to-one literal (Brent: "thats too literal"); what the simulation does underneath is not defined by the dungeon. Unlisted ones are unsolved. What a trial tests: not decided ("the strength is obvious, but we will need to see").
 - Look: syntactors are floating orbs over the shoulder; grungy, in the direction of Blade Runner; the eye is digital. Concept art liked (`design/concept-art/2027-01-02/`).
+- Companions: four, two women and two men. The protagonist is either sex, chosen in character creation. Pictures: `design/concept-art/2027-01-02/companions/`. None has a name yet.
+  - **The healer**: the first ally and the primary healer. Petite, small frame, strawberry blonde, cute; an older knee-length dress. "Poor but classy."
+  - **The tech**: brunette, half her head shaved, blue-tipped ends; techy, tech noir, very cyberpunk.
+  - **The punk**: wiry and athletic, mohawk, toothpick in his mouth, punky, street smart. Look picked by Brent: `companions/punk-APPROVED.jpg`.
+  - **The big man**: bruised, massive frame, bald, big beard, oil stains; working class, speaks plainly.
 - Rejected: plebs powering the Sieve; destined pairing of the two leads; dungeons as the inside of a syntactor's mind; the three offered answers for "what interrupted his breaking" and how much he remembers (come back to it).
 
 ## Claude (open)
@@ -29,3 +34,7 @@ Working notes, not a design doc. "Brent" = he said it. "Claude" = suggested, not
 - (Dropped for Brent's primes: dungeons as dreams with nowhere to go.)
 - (Dropped after Brent's "too literal": dungeons as candidate numbers, divisor walls, Remainders, the First as One and him as Two.)
 - Act 1 ends with finding the First broken.
+- The companions are all grown adults (the healer is written and drawn at about 32).
+- Each companion answers the syntactor differently: the healer is kind to him (he has no defence against it), the tech wants to open him up, the punk insults him back, the big man treats him as a workmate.
+- Each has lost something to the same system: the healer does by hand what a locked medic syntactor does for the rich; the tech used to work on the breaking of infant ones and knows what it is; the big man was replaced by a manufacturing one; the punk steals and sells access.
+- The healer's power: she never gets a corporate one. Either she heals with skill and supplies, or he lends her phrases, which costs him pride.
