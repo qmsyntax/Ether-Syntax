@@ -1,6 +1,6 @@
 """Concept sketches on Brent's own ComfyUI (192.168.1.53:8188). Exploration only: nothing here is a game asset.
 
-python concept_art.py <out dir> [--model=zimage|chroma] [--only=name,...] [--seeds=1,2] [--style=style_grunge] [--size=832x1216] [--negative=negative_cast]
+python concept_art.py <out dir> [--model=zimage|chroma] [--only=name,...] [--seeds=1,2] [--style=style_grunge] [--size=832x1216] [--negative=negative_cast] [--front=1]
 Prompts are in concept_prompts.json. No franchise, artist or real person's name goes in a prompt; people are adults.
 """
 import json, sys, time, urllib.parse, urllib.request
@@ -37,7 +37,7 @@ jobs = []
 for name, t in P['scenes'].items():
     if 'only' in opt and name not in opt['only'].split(','): continue
     for s in map(int, opt.get('seeds', '1,2').split(',')):
-        jobs.append((name, s, post('/prompt', {'prompt': graph(t + ' ' + P[opt.get('style', 'style')], 1000 + s * 77, *map(int, opt.get('size', '1344x768').split('x')))})['prompt_id']))
+        jobs.append((name, s, post('/prompt', {'front': 'front' in opt, 'prompt': graph(t + ' ' + P[opt.get('style', 'style')], 1000 + s * 77, *map(int, opt.get('size', '1344x768').split('x')))})['prompt_id']))
 for name, s, pid in jobs:
     while True:
         h = json.loads(get('/history/' + pid))

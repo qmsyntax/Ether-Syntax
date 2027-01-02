@@ -23,7 +23,7 @@ Working notes, not a design doc. "Brent" = he said it. "Claude" = suggested, not
   - **The healer**: the first ally and the primary healer. Petite, small frame, strawberry blonde, cute; an older knee-length dress. "Poor but classy."
   - **The tech**: brunette, half her head shaved, blue-tipped ends; techy, tech noir, very cyberpunk.
   - **The punk**: wiry and athletic, mohawk, toothpick in his mouth, punky, street smart. Look picked by Brent: `companions/punk-APPROVED.jpg`.
-  - **The big man**: bruised, massive frame, bald, big beard, oil stains; working class, speaks plainly.
+  - **The big man**: bruised, massive frame, bald, big beard, oil stains; working class, speaks plainly. Look picked by Brent: `companions/big-man-APPROVED.jpg`.
 - Rejected: plebs powering the Sieve; destined pairing of the two leads; dungeons as the inside of a syntactor's mind; the three offered answers for "what interrupted his breaking" and how much he remembers (come back to it).
 
 ## Claude (open)

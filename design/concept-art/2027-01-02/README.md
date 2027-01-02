@@ -11,4 +11,5 @@ between takes, so the kept images will not all reproduce exactly). No franchise,
 ## companions/
 The four allies (Brent, 2027-01-02). `punk-APPROVED.jpg`: picked by Brent ("Thats good concept save that one off"). Made with
 `python tools/concept/concept_art.py <out> --model=chroma --only=21-punk --seeds=1 --style=style_cast --size=832x1216 --negative=negative_cast`.
-The other three are still being tried (`style_pick` in the prompts file: his framing and light).
+`big-man-APPROVED.jpg`: picked by Brent ("This is good for the guy"). Same command with `--only=32b-mechanic-doorway --style=style_pick`.
+The tech and the healer are still being tried (`style_pick` in the prompts file: his framing and light).
