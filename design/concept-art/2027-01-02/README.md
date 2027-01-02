@@ -22,3 +22,5 @@ Brent then picked hacker A of `options-hacker-more-tech.jpg` ("but more tech and
 `healer-APPROVED.jpg`: picked by Brent ("E for healer...you nailed it"), scene 71e-healer, seed 1, then `grade.py`.
 Hacker: Brent picked D of `options-hacker-drone.jpg` but the monocle is out ("needs to be a higher tech looking eye piece"). `hacker-base-D.png` is that picture
 before grading; `tools/concept/inpaint.py` changes only the eye (`options-hacker-eyepiece.jpg`). `options-hacker-summoner.jpg`: scenes 72a-72f. Waiting for a pick.
+Brent picked eyepiece 4, the visor ("but it needs to be kind of transparent and have a [bit] of a hud"). `options-hacker-visor.jpg` and `options-hacker-visor-full.jpg`:
+`inpaint.py` on `hacker-base-D.png`, crop 240,280,600,640, mask 330,412,494,484, seeds 7 12 23 31 44 58 (1-6), then `grade.py`. Waiting for a pick.
