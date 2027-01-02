@@ -42,3 +42,5 @@ D-F then had the street behind the hand filled in by `tools/concept/thief_glove_
 Brent: "let's try varrying the races of each." `options-heritage-<hacker|healer|bigman|thief>.jpg`, singles in `heritage/`; the approved originals stay as they are. Waiting for a pick.
 Made with `tools/concept/heritage.py` (repaints the head of the approved picture, then darkens the other bare skin to match). Strength and seed of each, 1-6:
 hacker .76/31 .76/32 .76/33 .84/44 .84/45 .84/46; healer .76/31 .76/32 .76/33 .8/74 .76/35 .76/36; big man .76/31-36; thief .84/101 .84/102 .8/93 .84/104 .78/113 .78/121.
+
+Brent: "Keep them all saved off...we will decide later." `heritage/` holds seven per character: 0 = the approved original, 1-6 = the versions. Delete none.
