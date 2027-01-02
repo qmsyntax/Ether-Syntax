@@ -15,3 +15,5 @@ The four allies (Brent, 2027-01-02). `punk-APPROVED.jpg`: picked by Brent ("That
 `options-hacker.jpg`, `options-healer.jpg`: six variations each on the directions Brent picked (hacker 1, healer 3); waiting for a pick. Made on
 Z-Image (`--only=50a-hacker,...,51f-healer --seeds=1 --style=style_any --size=832x1216`), then `tools/concept/grade.py` for the men's teal and amber light.
 Repainting them in Chroma was tried and dropped: it kept the picture but made the faces worse.
+`options-hacker-more-tech.jpg`, `options-nurse.jpg`: next round after Brent ("Add more tech to hacker and healer should be a nurse...but 50s style maybe?"),
+scenes 60a-61f, same settings. Waiting for a pick.
